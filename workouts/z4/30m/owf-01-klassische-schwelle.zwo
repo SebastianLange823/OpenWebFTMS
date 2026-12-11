@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<workout_file>
+  <author>OpenWebFTMS</author>
+  <name>Z4 · 30m #1: Klassische Schwellen-Blöcke</name>
+  <description>Lactate Threshold (30 Min): Stabile Belastungsblöcke nahe der Schwelle bei 98% FTP.</description>
+  <sportType>bike</sportType>
+  <tags>
+    <tag name="Z4"/>
+    <tag name="30min"/>
+    <tag name="Threshold"/>
+    <tag name="OpenWebFTMS"/>
+  </tags>
+  <workout>
+    <Warmup Duration="240" PowerLow="0.5" PowerHigh="0.78" Cadence="88" Label="Warm-up"/>
+    <SteadyState Duration="390" Power="0.98" Cadence="92" Label="Schwelle #1"/>
+    <SteadyState Duration="180" Power="0.55" Cadence="85" Label="Erholung"/>
+    <SteadyState Duration="390" Power="0.98" Cadence="92" Label="Schwelle #2"/>
+    <Cooldown Duration="600" PowerLow="0.62" PowerHigh="0.42" Cadence="82" Label="Cool-down"/>
+  </workout>
+</workout_file>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<workout_file>
+  <author>OpenWebFTMS</author>
+  <name>Z4 · 60m #3: Cruise Intervalle</name>
+  <description>Lactate Threshold (60 Min): Kompakte Z4-Serien bei 101% FTP mit kurzen Aktiv-Pausen.</description>
+  <sportType>bike</sportType>
+  <tags>
+    <tag name="Z4"/>
+    <tag name="60min"/>
+    <tag name="Threshold"/>
+    <tag name="OpenWebFTMS"/>
+  </tags>
+  <workout>
+    <Warmup Duration="360" PowerLow="0.5" PowerHigh="0.78" Cadence="88" Label="Warm-up"/>
+    <IntervalsT Repeat="6" OnDuration="240" OffDuration="150" OnPower="1.01" OffPower="0.55" Cadence="92" CadenceResting="85" OnLabel="Cruise Z4" OffLabel="Pause"/>
+    <Cooldown Duration="900" PowerLow="0.62" PowerHigh="0.42" Cadence="82" Label="Cool-down"/>
+  </workout>
+</workout_file>

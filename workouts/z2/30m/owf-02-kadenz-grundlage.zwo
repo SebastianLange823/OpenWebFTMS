@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<workout_file>
+  <author>OpenWebFTMS</author>
+  <name>Z2 · 30m #2: Kadenz-Grundlage</name>
+  <description>Endurance (30 Min): Grundlagenausdauer mit Wechsel zwischen 82 und 96 RPM.</description>
+  <sportType>bike</sportType>
+  <tags>
+    <tag name="Z2"/>
+    <tag name="30min"/>
+    <tag name="Endurance"/>
+    <tag name="OpenWebFTMS"/>
+  </tags>
+  <workout>
+    <Warmup Duration="240" PowerLow="0.48" PowerHigh="0.64" Cadence="85" Label="Warm-up"/>
+    <IntervalsT Repeat="2" OnDuration="240" OffDuration="240" OnPower="0.7" OffPower="0.64" Cadence="96" CadenceResting="82" OnLabel="Hohe Kadenz Z2" OffLabel="Ruhige Basis"/>
+    <Cooldown Duration="600" PowerLow="0.64" PowerHigh="0.45" Cadence="82" Label="Cool-down"/>
+  </workout>
+</workout_file>

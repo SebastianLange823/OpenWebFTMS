@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<workout_file>
+  <author>OpenWebFTMS</author>
+  <name>FTP-Test: 2×8 Minuten</name>
+  <description>Aufwärmen, zweimal 8 Min All-Out mit 10 Min aktiver Erholung dazwischen. Berechnung: (Ø1 + Ø2)/2 × 0,90.</description>
+  <sportType>bike</sportType>
+  <ftpTestMethod>two_by_eight_min</ftpTestMethod>
+  <tags>
+    <tag name="FTP-Test"/>
+    <tag name="2x8min"/>
+    <tag name="Intervalle"/>
+  </tags>
+  <workout>
+    <Warmup Duration="600" PowerLow="0.45" PowerHigh="0.70" Cadence="85" Label="Aufwärmen"/>
+    <FreeRide Duration="480" FlatRoad="1" Power="1.05" FtpTestInterval="1" Label="Test-Intervall 1 (8 Min All-Out)"/>
+    <SteadyState Duration="600" Power="0.50" Cadence="85" Kind="interval_off" Label="Aktive Pause"/>
+    <FreeRide Duration="480" FlatRoad="1" Power="1.05" FtpTestInterval="1" Label="Test-Intervall 2 (8 Min All-Out)"/>
+    <Cooldown Duration="300" PowerLow="0.55" PowerHigh="0.40" Label="Ausfahren"/>
+  </workout>
+</workout_file>

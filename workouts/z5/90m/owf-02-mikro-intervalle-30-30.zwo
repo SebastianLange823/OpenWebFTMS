@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<workout_file>
+  <author>OpenWebFTMS</author>
+  <name>Z5 · 90m #2: 30/30 Mikro-Intervalle</name>
+  <description>VO2 Max (90 Min): Hochfrequente 30s/30s-Wechsel bei 118% FTP.</description>
+  <sportType>bike</sportType>
+  <tags>
+    <tag name="Z5"/>
+    <tag name="90min"/>
+    <tag name="VO2max"/>
+    <tag name="OpenWebFTMS"/>
+  </tags>
+  <workout>
+    <Warmup Duration="480" PowerLow="0.5" PowerHigh="0.8" Cadence="90" Label="Warm-up"/>
+    <IntervalsT Repeat="10" OnDuration="30" OffDuration="30" OnPower="1.18" OffPower="0.55" Cadence="98" CadenceResting="85" OnLabel="30s VO2" OffLabel="30s locker"/>
+    <SteadyState Duration="360" Power="0.58" Cadence="85" Label="Satzpause"/>
+    <IntervalsT Repeat="10" OnDuration="30" OffDuration="30" OnPower="1.18" OffPower="0.55" Cadence="98" CadenceResting="85" OnLabel="30s VO2" OffLabel="30s locker"/>
+    <SteadyState Duration="360" Power="0.58" Cadence="85" Label="Satzpause"/>
+    <IntervalsT Repeat="10" OnDuration="30" OffDuration="30" OnPower="1.18" OffPower="0.55" Cadence="98" CadenceResting="85" OnLabel="30s VO2" OffLabel="30s locker"/>
+    <SteadyState Duration="360" Power="0.58" Cadence="85" Label="Satzpause"/>
+    <IntervalsT Repeat="10" OnDuration="30" OffDuration="30" OnPower="1.18" OffPower="0.55" Cadence="98" CadenceResting="85" OnLabel="30s VO2" OffLabel="30s locker"/>
+    <SteadyState Duration="960" Power="0.64" Cadence="88" Label="Grundlage Z2"/>
+    <Cooldown Duration="480" PowerLow="0.6" PowerHigh="0.42" Cadence="82" Label="Cool-down"/>
+  </workout>
+</workout_file>

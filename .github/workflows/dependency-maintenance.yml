@@ -1,0 +1,38 @@
+name: Dependency Maintenance
+
+on:
+  schedule:
+    # Weekly Monday check at 06:30 UTC
+    - cron: "30 6 * * 1"
+  workflow_dispatch:
+
+jobs:
+  audit-and-outdated:
+    name: Audit & Outdated Check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "26"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Report outdated packages & security audit
+        run: |
+          {
+            echo "## Outdated npm packages"
+            echo '```'
+            npm outdated || true
+            echo '```'
+            echo "## npm audit summary"
+            echo '```'
+            npm audit || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          npm audit --audit-level=high

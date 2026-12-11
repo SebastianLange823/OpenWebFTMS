@@ -1,0 +1,17 @@
+services:
+  web-ftms:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: web-ftms
+    ports:
+      - "3003:80"
+      - "3444:443"
+    volumes:
+      - ./certs:/etc/nginx/certs:ro
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "--no-check-certificate", "https://127.0.0.1:443/"]
+      interval: 30s
+      timeout: 5s
+      retries: 3

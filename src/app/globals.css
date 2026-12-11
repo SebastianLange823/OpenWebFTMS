@@ -1,0 +1,21 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  html {
+    color-scheme: light;
+    touch-action: pan-x pan-y;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply min-h-screen bg-[#f2f2f3] font-sans text-[#141414] antialiased transition-colors duration-150 dark:bg-[#0e0f12] dark:text-[#f4f4f5];
+    touch-action: pan-x pan-y;
+    overscroll-behavior-y: contain;
+    -webkit-text-size-adjust: 100%;
+  }
+}

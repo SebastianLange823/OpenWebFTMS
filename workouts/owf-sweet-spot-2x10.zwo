@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<workout_file>
+  <author>OpenWebFTMS</author>
+  <name>Sweet Spot 2x10</name>
+  <description>Effizientes Grundlagen- &amp; Schwellentraining mit zwei 10-Minuten-Blöcken bei 88–90% FTP.</description>
+  <sportType>bike</sportType>
+  <tags>
+    <tag name="SweetSpot"/>
+    <tag name="FTP"/>
+    <tag name="Starter"/>
+  </tags>
+  <workout>
+    <Warmup Duration="300" PowerLow="0.45" PowerHigh="0.75" Cadence="85" Label="Warm-up"/>
+    <SteadyState Duration="600" Power="0.88" Cadence="90" Label="Sweet Spot #1"/>
+    <SteadyState Duration="180" Power="0.55" Cadence="80" Kind="interval_off" Label="Erholung"/>
+    <SteadyState Duration="600" Power="0.90" Cadence="90" Label="Sweet Spot #2"/>
+    <Cooldown Duration="300" PowerLow="0.65" PowerHigh="0.40" Cadence="80" Label="Cool-down"/>
+  </workout>
+</workout_file>

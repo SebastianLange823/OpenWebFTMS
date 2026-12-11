@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<workout_file>
+  <author>OpenWebFTMS</author>
+  <name>Z3 · 90m #5: Progressives Tempo</name>
+  <description>Tempo (90 Min): Stufenweiser Aufbau von 77% über 83% bis 89% FTP.</description>
+  <sportType>bike</sportType>
+  <tags>
+    <tag name="Z3"/>
+    <tag name="90min"/>
+    <tag name="Tempo"/>
+    <tag name="OpenWebFTMS"/>
+  </tags>
+  <workout>
+    <Warmup Duration="480" PowerLow="0.48" PowerHigh="0.74" Cadence="86" Label="Warm-up"/>
+    <SteadyState Duration="680" Power="0.77" Cadence="88" Label="Unteres Tempo"/>
+    <SteadyState Duration="680" Power="0.83" Cadence="90" Label="Mittleres Tempo"/>
+    <SteadyState Duration="680" Power="0.89" Cadence="92" Label="Sweet Spot Abschluss"/>
+    <SteadyState Duration="360" Power="0.62" Cadence="85" Label="Satzpause"/>
+    <SteadyState Duration="680" Power="0.77" Cadence="88" Label="Unteres Tempo"/>
+    <SteadyState Duration="680" Power="0.83" Cadence="90" Label="Mittleres Tempo"/>
+    <SteadyState Duration="680" Power="0.89" Cadence="92" Label="Sweet Spot Abschluss"/>
+    <Cooldown Duration="480" PowerLow="0.65" PowerHigh="0.45" Cadence="82" Label="Cool-down"/>
+  </workout>
+</workout_file>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<workout_file>
+  <author>OpenWebFTMS</author>
+  <name>Z5 · 90m #4: Hard-Start VO2max</name>
+  <description>VO2 Max (90 Min): Explosiver 45s-Einstieg (119% FTP) mit Halten bei 108% FTP.</description>
+  <sportType>bike</sportType>
+  <tags>
+    <tag name="Z5"/>
+    <tag name="90min"/>
+    <tag name="VO2max"/>
+    <tag name="OpenWebFTMS"/>
+  </tags>
+  <workout>
+    <Warmup Duration="480" PowerLow="0.5" PowerHigh="0.8" Cadence="88" Label="Warm-up"/>
+    <SteadyState Duration="45" Power="1.19" Cadence="100" Label="Hard Start #1"/>
+    <SteadyState Duration="135" Power="1.08" Cadence="95" Label="VO2 Hold #1"/>
+    <SteadyState Duration="180" Power="0.52" Cadence="84" Label="Erholung"/>
+    <SteadyState Duration="45" Power="1.19" Cadence="100" Label="Hard Start #2"/>
+    <SteadyState Duration="135" Power="1.08" Cadence="95" Label="VO2 Hold #2"/>
+    <SteadyState Duration="180" Power="0.52" Cadence="84" Label="Erholung"/>
+    <SteadyState Duration="45" Power="1.19" Cadence="100" Label="Hard Start #3"/>
+    <SteadyState Duration="135" Power="1.08" Cadence="95" Label="VO2 Hold #3"/>
+    <SteadyState Duration="180" Power="0.52" Cadence="84" Label="Erholung"/>
+    <SteadyState Duration="45" Power="1.19" Cadence="100" Label="Hard Start #4"/>
+    <SteadyState Duration="135" Power="1.08" Cadence="95" Label="VO2 Hold #4"/>
+    <SteadyState Duration="180" Power="0.52" Cadence="84" Label="Erholung"/>
+    <SteadyState Duration="45" Power="1.19" Cadence="100" Label="Hard Start #5"/>
+    <SteadyState Duration="135" Power="1.08" Cadence="95" Label="VO2 Hold #5"/>
+    <SteadyState Duration="180" Power="0.52" Cadence="84" Label="Erholung"/>
+    <SteadyState Duration="45" Power="1.19" Cadence="100" Label="Hard Start #6"/>
+    <SteadyState Duration="135" Power="1.08" Cadence="95" Label="VO2 Hold #6"/>
+    <SteadyState Duration="180" Power="0.52" Cadence="84" Label="Erholung"/>
+    <SteadyState Duration="2280" Power="0.64" Cadence="88" Label="Grundlage Z2"/>
+    <Cooldown Duration="480" PowerLow="0.58" PowerHigh="0.42" Cadence="82" Label="Cool-down"/>
+  </workout>
+</workout_file>

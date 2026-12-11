@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<workout_file>
+  <author>OpenWebFTMS</author>
+  <name>Z1 · 45m #2: Hochfrequenz-Lockern</name>
+  <description>Active Recovery (45 Min): Lockere Kadenz-Spins bei geringer Wattlast.</description>
+  <sportType>bike</sportType>
+  <tags>
+    <tag name="Z1"/>
+    <tag name="45min"/>
+    <tag name="Recovery"/>
+    <tag name="OpenWebFTMS"/>
+  </tags>
+  <workout>
+    <Warmup Duration="300" PowerLow="0.38" PowerHigh="0.46" Cadence="85" Label="Einrollen"/>
+    <IntervalsT Repeat="10" OnDuration="90" OffDuration="120" OnPower="0.52" OffPower="0.42" Cadence="102" CadenceResting="82" OnLabel="Locker Spin" OffLabel="Ruhig rollen"/>
+    <Cooldown Duration="300" PowerLow="0.45" PowerHigh="0.38" Cadence="80" Label="Ausrollen"/>
+  </workout>
+</workout_file>

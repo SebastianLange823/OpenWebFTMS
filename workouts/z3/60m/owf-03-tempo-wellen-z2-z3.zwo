@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<workout_file>
+  <author>OpenWebFTMS</author>
+  <name>Z3 · 60m #3: Tempo-Wellen</name>
+  <description>Tempo (60 Min): Kontinuierlicher Wechsel zwischen 77% und 89% FTP ohne Pause.</description>
+  <sportType>bike</sportType>
+  <tags>
+    <tag name="Z3"/>
+    <tag name="60min"/>
+    <tag name="Tempo"/>
+    <tag name="OpenWebFTMS"/>
+  </tags>
+  <workout>
+    <Warmup Duration="360" PowerLow="0.48" PowerHigh="0.74" Cadence="86" Label="Warm-up"/>
+    <IntervalsT Repeat="12" OnDuration="120" OffDuration="120" OnPower="0.89" OffPower="0.77" Cadence="93" CadenceResting="86" OnLabel="Sweet Spot Druck" OffLabel="Tempo Fluss"/>
+    <Cooldown Duration="360" PowerLow="0.65" PowerHigh="0.45" Cadence="82" Label="Cool-down"/>
+  </workout>
+</workout_file>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<workout_file>
+  <author>OpenWebFTMS</author>
+  <name>Z2 · 90m #5: Grundlagen-Wellen</name>
+  <description>Endurance (90 Min): Rhythmischer Wechsel zwischen 61% und 74% FTP.</description>
+  <sportType>bike</sportType>
+  <tags>
+    <tag name="Z2"/>
+    <tag name="90min"/>
+    <tag name="Endurance"/>
+    <tag name="OpenWebFTMS"/>
+  </tags>
+  <workout>
+    <Warmup Duration="480" PowerLow="0.48" PowerHigh="0.62" Cadence="86" Label="Warm-up"/>
+    <IntervalsT Repeat="7" OnDuration="300" OffDuration="300" OnPower="0.74" OffPower="0.61" Cadence="92" CadenceResting="86" OnLabel="Z2 Oberbereich" OffLabel="Z2 Basis"/>
+    <Cooldown Duration="720" PowerLow="0.62" PowerHigh="0.45" Cadence="82" Label="Cool-down"/>
+  </workout>
+</workout_file>

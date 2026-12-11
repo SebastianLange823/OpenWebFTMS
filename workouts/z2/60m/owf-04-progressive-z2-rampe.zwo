@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<workout_file>
+  <author>OpenWebFTMS</author>
+  <name>Z2 · 60m #4: Progressive Z2-Rampe</name>
+  <description>Endurance (60 Min): Stetige Steigerung durch die gesamte Zone 2 (58–74% FTP).</description>
+  <sportType>bike</sportType>
+  <tags>
+    <tag name="Z2"/>
+    <tag name="60min"/>
+    <tag name="Endurance"/>
+    <tag name="OpenWebFTMS"/>
+  </tags>
+  <workout>
+    <Warmup Duration="360" PowerLow="0.46" PowerHigh="0.58" Cadence="85" Label="Warm-up"/>
+    <Ramp Duration="2880" PowerLow="0.58" PowerHigh="0.74" Cadence="89" Label="Progressive Z2-Rampe"/>
+    <Cooldown Duration="360" PowerLow="0.65" PowerHigh="0.45" Cadence="82" Label="Cool-down"/>
+  </workout>
+</workout_file>

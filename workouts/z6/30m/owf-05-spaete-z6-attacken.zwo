@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<workout_file>
+  <author>OpenWebFTMS</author>
+  <name>Z6 · 30m #5: Ausdauer &amp; Späte Z6-Attacken</name>
+  <description>Anaerobic Capacity (30 Min): Grundlagenphase gefolgt von späten 30s-Attacken bei 135% FTP.</description>
+  <sportType>bike</sportType>
+  <tags>
+    <tag name="Z6"/>
+    <tag name="30min"/>
+    <tag name="Anaerobic"/>
+    <tag name="OpenWebFTMS"/>
+  </tags>
+  <workout>
+    <Warmup Duration="240" PowerLow="0.5" PowerHigh="0.72" Cadence="88" Label="Warm-up"/>
+    <SteadyState Duration="420" Power="0.67" Cadence="88" Label="Vorbelastung Grundlage"/>
+    <IntervalsT Repeat="5" OnDuration="30" OffDuration="90" OnPower="1.35" OffPower="0.52" Cadence="104" CadenceResting="85" OnLabel="Späte Z6 Attacke" OffLabel="Pause"/>
+    <Cooldown Duration="540" PowerLow="0.58" PowerHigh="0.42" Cadence="82" Label="Cool-down"/>
+  </workout>
+</workout_file>

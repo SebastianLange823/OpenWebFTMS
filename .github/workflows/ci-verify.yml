@@ -1,0 +1,33 @@
+name: CI Verify
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  verify:
+    name: Typecheck, Lint, Test, Build & Security Audit
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js (matches Dockerfile major version)
+        uses: actions/setup-node@v4
+        with:
+          node-version: "26"
+          cache: "npm"
+
+      - name: Install dependencies cleanly
+        run: npm ci
+
+      - name: Security audit (fail on high/critical vulnerabilities)
+        run: npm run deps:audit
+
+      - name: Run full verification suite
+        run: npm run verify
+
+      - name: Build production Docker image
+        run: docker build --pull -t web-ftms:ci .

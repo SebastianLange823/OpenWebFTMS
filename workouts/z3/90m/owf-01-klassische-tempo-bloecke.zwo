@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<workout_file>
+  <author>OpenWebFTMS</author>
+  <name>Z3 · 90m #1: Klassische Tempo-Blöcke</name>
+  <description>Tempo (90 Min): Ausgedehnte Tempo-Intervalle bei 83% FTP mit Z2-Pausen.</description>
+  <sportType>bike</sportType>
+  <tags>
+    <tag name="Z3"/>
+    <tag name="90min"/>
+    <tag name="Tempo"/>
+    <tag name="OpenWebFTMS"/>
+  </tags>
+  <workout>
+    <Warmup Duration="480" PowerLow="0.48" PowerHigh="0.74" Cadence="86" Label="Warm-up"/>
+    <SteadyState Duration="840" Power="0.83" Cadence="90" Label="Tempo Block #1"/>
+    <SteadyState Duration="240" Power="0.64" Cadence="85" Label="Aktive Erholung"/>
+    <SteadyState Duration="840" Power="0.83" Cadence="90" Label="Tempo Block #2"/>
+    <SteadyState Duration="240" Power="0.64" Cadence="85" Label="Aktive Erholung"/>
+    <SteadyState Duration="840" Power="0.83" Cadence="90" Label="Tempo Block #3"/>
+    <SteadyState Duration="240" Power="0.64" Cadence="85" Label="Aktive Erholung"/>
+    <SteadyState Duration="840" Power="0.83" Cadence="90" Label="Tempo Block #4"/>
+    <Cooldown Duration="840" PowerLow="0.65" PowerHigh="0.45" Cadence="82" Label="Cool-down"/>
+  </workout>
+</workout_file>

@@ -1,0 +1,57 @@
+version: 2
+
+updates:
+  # Keep npm application & tooling packages up to date
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "06:00"
+      timezone: "Europe/Berlin"
+    open-pull-requests-limit: 10
+    commit-message:
+      prefix: "chore(deps)"
+    groups:
+      framework:
+        patterns:
+          - "next"
+          - "react"
+          - "react-dom"
+          - "@types/react*"
+      lint-and-types:
+        patterns:
+          - "eslint*"
+          - "typescript*"
+          - "@types/node"
+          - "@types/web-bluetooth"
+      styling-and-test:
+        patterns:
+          - "tailwindcss"
+          - "@tailwindcss/*"
+          - "vitest"
+          - "@vitest/*"
+
+  # Keep Docker base images (Node.js & Nginx Alpine) patched and current
+  - package-ecosystem: "docker"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "06:00"
+      timezone: "Europe/Berlin"
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "chore(docker)"
+
+  # Keep GitHub Actions workflow steps up to date
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "06:00"
+      timezone: "Europe/Berlin"
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "chore(ci)"

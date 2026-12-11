@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<workout_file>
+  <author>OpenWebFTMS</author>
+  <name>Z1 · 60m #4: Technik &amp; Rundlauf</name>
+  <description>Active Recovery (60 Min): Kontrollierter Trittfrequenzwechsel zwischen 74 und 94 RPM.</description>
+  <sportType>bike</sportType>
+  <tags>
+    <tag name="Z1"/>
+    <tag name="60min"/>
+    <tag name="Recovery"/>
+    <tag name="OpenWebFTMS"/>
+  </tags>
+  <workout>
+    <Warmup Duration="360" PowerLow="0.4" PowerHigh="0.48" Cadence="85" Label="Einrollen"/>
+    <IntervalsT Repeat="8" OnDuration="180" OffDuration="180" OnPower="0.51" OffPower="0.43" Cadence="74" CadenceResting="94" OnLabel="Runder Tritt" OffLabel="Locker Frequenz"/>
+    <Cooldown Duration="360" PowerLow="0.46" PowerHigh="0.38" Cadence="82" Label="Ausrollen"/>
+  </workout>
+</workout_file>

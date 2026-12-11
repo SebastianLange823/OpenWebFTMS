@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<workout_file>
+  <author>OpenWebFTMS</author>
+  <name>Z2 · 30m #3: Kraftausdauer Z2</name>
+  <description>Endurance (30 Min): Ruhige Basis kombiniert mit Kraftblöcken bei 68 RPM.</description>
+  <sportType>bike</sportType>
+  <tags>
+    <tag name="Z2"/>
+    <tag name="30min"/>
+    <tag name="Endurance"/>
+    <tag name="OpenWebFTMS"/>
+  </tags>
+  <workout>
+    <Warmup Duration="240" PowerLow="0.46" PowerHigh="0.62" Cadence="86" Label="Warm-up"/>
+    <IntervalsT Repeat="3" OnDuration="180" OffDuration="180" OnPower="0.73" OffPower="0.62" Cadence="68" CadenceResting="92" OnLabel="Kraftausdauer 68 RPM" OffLabel="Locker 92 RPM"/>
+    <Cooldown Duration="480" PowerLow="0.62" PowerHigh="0.45" Cadence="82" Label="Cool-down"/>
+  </workout>
+</workout_file>

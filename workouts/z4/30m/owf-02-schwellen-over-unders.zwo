@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<workout_file>
+  <author>OpenWebFTMS</author>
+  <name>Z4 · 30m #2: Schwellen Over-Unders</name>
+  <description>Lactate Threshold (30 Min): Wechsel zwischen 93% und 104% FTP zur Laktat-Toleranz.</description>
+  <sportType>bike</sportType>
+  <tags>
+    <tag name="Z4"/>
+    <tag name="30min"/>
+    <tag name="Threshold"/>
+    <tag name="OpenWebFTMS"/>
+  </tags>
+  <workout>
+    <Warmup Duration="240" PowerLow="0.5" PowerHigh="0.8" Cadence="88" Label="Warm-up"/>
+    <IntervalsT Repeat="3" OnDuration="60" OffDuration="90" OnPower="1.04" OffPower="0.93" Cadence="95" CadenceResting="88" OnLabel="Over (104%)" OffLabel="Under (93%)"/>
+    <SteadyState Duration="150" Power="0.55" Cadence="84" Label="Satzpause"/>
+    <IntervalsT Repeat="3" OnDuration="60" OffDuration="90" OnPower="1.04" OffPower="0.93" Cadence="95" CadenceResting="88" OnLabel="Over (104%)" OffLabel="Under (93%)"/>
+    <Cooldown Duration="510" PowerLow="0.62" PowerHigh="0.42" Cadence="82" Label="Cool-down"/>
+  </workout>
+</workout_file>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<workout_file>
+  <author>OpenWebFTMS</author>
+  <name>Z5 · 60m #3: 40/20 VO2max-Serien</name>
+  <description>VO2 Max (60 Min): Verdichtete 40s-Belastungen mit nur 20s Entlastung bei 115% FTP.</description>
+  <sportType>bike</sportType>
+  <tags>
+    <tag name="Z5"/>
+    <tag name="60min"/>
+    <tag name="VO2max"/>
+    <tag name="OpenWebFTMS"/>
+  </tags>
+  <workout>
+    <Warmup Duration="360" PowerLow="0.5" PowerHigh="0.8" Cadence="90" Label="Warm-up"/>
+    <IntervalsT Repeat="9" OnDuration="40" OffDuration="20" OnPower="1.15" OffPower="0.52" Cadence="96" CadenceResting="84" OnLabel="40s VO2" OffLabel="20s locker"/>
+    <SteadyState Duration="360" Power="0.58" Cadence="86" Label="Satzpause"/>
+    <IntervalsT Repeat="9" OnDuration="40" OffDuration="20" OnPower="1.15" OffPower="0.52" Cadence="96" CadenceResting="84" OnLabel="40s VO2" OffLabel="20s locker"/>
+    <SteadyState Duration="360" Power="0.58" Cadence="86" Label="Satzpause"/>
+    <IntervalsT Repeat="9" OnDuration="40" OffDuration="20" OnPower="1.15" OffPower="0.52" Cadence="96" CadenceResting="84" OnLabel="40s VO2" OffLabel="20s locker"/>
+    <SteadyState Duration="540" Power="0.63" Cadence="88" Label="Grundlage Z2"/>
+    <Cooldown Duration="360" PowerLow="0.58" PowerHigh="0.42" Cadence="82" Label="Cool-down"/>
+  </workout>
+</workout_file>

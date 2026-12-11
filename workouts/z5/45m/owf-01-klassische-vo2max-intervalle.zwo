@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<workout_file>
+  <author>OpenWebFTMS</author>
+  <name>Z5 · 45m #1: Klassische VO2max-Intervalle</name>
+  <description>VO2 Max (45 Min): Mehrminütige VO2max-Belastungen bei 112% FTP.</description>
+  <sportType>bike</sportType>
+  <tags>
+    <tag name="Z5"/>
+    <tag name="45min"/>
+    <tag name="VO2max"/>
+    <tag name="OpenWebFTMS"/>
+  </tags>
+  <workout>
+    <Warmup Duration="300" PowerLow="0.5" PowerHigh="0.82" Cadence="88" Label="Warm-up"/>
+    <IntervalsT Repeat="4" OnDuration="180" OffDuration="180" OnPower="1.12" OffPower="0.52" Cadence="96" CadenceResting="84" OnLabel="VO2max" OffLabel="Erholung"/>
+    <SteadyState Duration="660" Power="0.64" Cadence="88" Label="Ausdauer-Block Z2"/>
+    <Cooldown Duration="300" PowerLow="0.6" PowerHigh="0.42" Cadence="82" Label="Cool-down"/>
+  </workout>
+</workout_file>

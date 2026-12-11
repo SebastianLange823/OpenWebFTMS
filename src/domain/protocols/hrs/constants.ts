@@ -1,0 +1,28 @@
+export const HRS_SERVICE_UUID = 0x180d;
+
+export const HRS_CHARACTERISTIC_UUIDS = {
+  HEART_RATE_MEASUREMENT: 0x2a37,
+  BODY_SENSOR_LOCATION: 0x2a38,
+} as const;
+
+export const HRS_MEASUREMENT_FLAGS = {
+  VALUE_FORMAT_UINT16: 1 << 0,
+  SENSOR_CONTACT_DETECTED: 1 << 1,
+  SENSOR_CONTACT_SUPPORTED: 1 << 2,
+  ENERGY_EXPENDED_PRESENT: 1 << 3,
+  RR_INTERVAL_PRESENT: 1 << 4,
+} as const;
+
+export const HRS_FIELD_SIZES = {
+  FLAGS: 1,
+  UINT8: 1,
+  UINT16: 2,
+  ENERGY_EXPENDED: 2,
+  RR_INTERVAL: 2,
+} as const;
+
+export const HRS_LIMITS = {
+  MIN_VALID_BPM: 20,
+  MAX_VALID_BPM: 250,
+  RR_MS_PER_UNIT: 1000 / 1024,
+} as const;

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<workout_file>
+  <author>OpenWebFTMS</author>
+  <name>FTP-Test: Stufentest / Ramp (+20 W/min)</name>
+  <description>Kurzes Aufwärmen bei 100 W, danach jede Minute +20 W bis zur Erschöpfung. Berechnung: Beste volle Minute × 0,75.</description>
+  <sportType>bike</sportType>
+  <ftpTestMethod>ramp</ftpTestMethod>
+  <tags>
+    <tag name="FTP-Test"/>
+    <tag name="Ramp"/>
+    <tag name="Indoor"/>
+  </tags>
+  <workout>
+    <Warmup Duration="300" Power="0.4545" FixedPowerWatts="100" Cadence="85" Label="Aufwärmen (100 W)"/>
+    <SteadyState Duration="60" Power="0.455" FixedPowerWatts="100" FtpTestInterval="1" Label="Stufe 1 (100 W)"/>
+    <SteadyState Duration="60" Power="0.545" FixedPowerWatts="120" FtpTestInterval="1" Label="Stufe 2 (120 W)"/>
+    <SteadyState Duration="60" Power="0.636" FixedPowerWatts="140" FtpTestInterval="1" Label="Stufe 3 (140 W)"/>
+    <SteadyState Duration="60" Power="0.727" FixedPowerWatts="160" FtpTestInterval="1" Label="Stufe 4 (160 W)"/>
+    <SteadyState Duration="60" Power="0.818" FixedPowerWatts="180" FtpTestInterval="1" Kind="interval_on" Label="Stufe 5 (180 W)"/>
+    <SteadyState Duration="60" Power="0.909" FixedPowerWatts="200" FtpTestInterval="1" Kind="interval_on" Label="Stufe 6 (200 W)"/>
+    <SteadyState Duration="60" Power="1.000" FixedPowerWatts="220" FtpTestInterval="1" Kind="interval_on" Label="Stufe 7 (220 W)"/>
+    <SteadyState Duration="60" Power="1.091" FixedPowerWatts="240" FtpTestInterval="1" Kind="interval_on" Label="Stufe 8 (240 W)"/>
+    <SteadyState Duration="60" Power="1.182" FixedPowerWatts="260" FtpTestInterval="1" Kind="interval_on" Label="Stufe 9 (260 W)"/>
+    <SteadyState Duration="60" Power="1.273" FixedPowerWatts="280" FtpTestInterval="1" Kind="interval_on" Label="Stufe 10 (280 W)"/>
+    <Ramp Duration="60" Power="1.364" FixedPowerWatts="300" FtpTestInterval="1" Label="Stufe 11 (300 W)"/>
+    <Ramp Duration="60" Power="1.455" FixedPowerWatts="320" FtpTestInterval="1" Label="Stufe 12 (320 W)"/>
+    <Ramp Duration="60" Power="1.545" FixedPowerWatts="340" FtpTestInterval="1" Label="Stufe 13 (340 W)"/>
+    <Ramp Duration="60" Power="1.636" FixedPowerWatts="360" FtpTestInterval="1" Label="Stufe 14 (360 W)"/>
+    <Ramp Duration="60" Power="1.727" FixedPowerWatts="380" FtpTestInterval="1" Label="Stufe 15 (380 W)"/>
+    <Ramp Duration="60" Power="1.818" FixedPowerWatts="400" FtpTestInterval="1" Label="Stufe 16 (400 W)"/>
+    <Ramp Duration="60" Power="1.909" FixedPowerWatts="420" FtpTestInterval="1" Label="Stufe 17 (420 W)"/>
+    <Ramp Duration="60" Power="2.000" FixedPowerWatts="440" FtpTestInterval="1" Label="Stufe 18 (440 W)"/>
+    <Ramp Duration="60" Power="2.091" FixedPowerWatts="460" FtpTestInterval="1" Label="Stufe 19 (460 W)"/>
+    <Ramp Duration="60" Power="2.182" FixedPowerWatts="480" FtpTestInterval="1" Label="Stufe 20 (480 W)"/>
+    <Ramp Duration="60" Power="2.273" FixedPowerWatts="500" FtpTestInterval="1" Label="Stufe 21 (500 W)"/>
+  </workout>
+</workout_file>

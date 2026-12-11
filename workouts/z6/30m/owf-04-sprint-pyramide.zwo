@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<workout_file>
+  <author>OpenWebFTMS</author>
+  <name>Z6 · 30m #4: Anaerobe Sprint-Pyramide</name>
+  <description>Anaerobic Capacity (30 Min): Kombination aus 20s-, 30s- und 45s-Sprints (126–146% FTP).</description>
+  <sportType>bike</sportType>
+  <tags>
+    <tag name="Z6"/>
+    <tag name="30min"/>
+    <tag name="Anaerobic"/>
+    <tag name="OpenWebFTMS"/>
+  </tags>
+  <workout>
+    <Warmup Duration="240" PowerLow="0.5" PowerHigh="0.78" Cadence="90" Label="Warm-up"/>
+    <SteadyState Duration="20" Power="1.46" Cadence="110" Label="20s Sprint #1"/>
+    <SteadyState Duration="100" Power="0.5" Cadence="84" Label="Erholung"/>
+    <SteadyState Duration="30" Power="1.36" Cadence="104" Label="30s Druck #1"/>
+    <SteadyState Duration="120" Power="0.5" Cadence="84" Label="Erholung"/>
+    <SteadyState Duration="45" Power="1.26" Cadence="98" Label="45s Kapazität #1"/>
+    <SteadyState Duration="150" Power="0.52" Cadence="85" Label="Satzpause"/>
+    <SteadyState Duration="20" Power="1.46" Cadence="110" Label="20s Sprint #2"/>
+    <SteadyState Duration="100" Power="0.5" Cadence="84" Label="Erholung"/>
+    <SteadyState Duration="30" Power="1.36" Cadence="104" Label="30s Druck #2"/>
+    <SteadyState Duration="120" Power="0.5" Cadence="84" Label="Erholung"/>
+    <SteadyState Duration="45" Power="1.26" Cadence="98" Label="45s Kapazität #2"/>
+    <SteadyState Duration="150" Power="0.52" Cadence="85" Label="Satzpause"/>
+    <SteadyState Duration="390" Power="0.64" Cadence="88" Label="Ausdauer Z2"/>
+    <Cooldown Duration="240" PowerLow="0.58" PowerHigh="0.42" Cadence="82" Label="Cool-down"/>
+  </workout>
+</workout_file>

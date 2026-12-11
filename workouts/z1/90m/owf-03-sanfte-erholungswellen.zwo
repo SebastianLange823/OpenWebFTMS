@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<workout_file>
+  <author>OpenWebFTMS</author>
+  <name>Z1 · 90m #3: Sanfte Erholungswellen</name>
+  <description>Active Recovery (90 Min): Weiche Belastungswellen innerhalb der Zone 1 (41–53% FTP).</description>
+  <sportType>bike</sportType>
+  <tags>
+    <tag name="Z1"/>
+    <tag name="90min"/>
+    <tag name="Recovery"/>
+    <tag name="OpenWebFTMS"/>
+  </tags>
+  <workout>
+    <Warmup Duration="480" PowerLow="0.38" PowerHigh="0.42" Cadence="84" Label="Einrollen"/>
+    <Ramp Duration="185" PowerLow="0.41" PowerHigh="0.53" Cadence="88" Label="Welle + #1"/>
+    <Ramp Duration="185" PowerLow="0.53" PowerHigh="0.41" Cadence="86" Label="Welle - #1"/>
+    <Ramp Duration="185" PowerLow="0.41" PowerHigh="0.53" Cadence="88" Label="Welle + #2"/>
+    <Ramp Duration="185" PowerLow="0.53" PowerHigh="0.41" Cadence="86" Label="Welle - #2"/>
+    <Ramp Duration="185" PowerLow="0.41" PowerHigh="0.53" Cadence="88" Label="Welle + #3"/>
+    <Ramp Duration="185" PowerLow="0.53" PowerHigh="0.41" Cadence="86" Label="Welle - #3"/>
+    <Ramp Duration="185" PowerLow="0.41" PowerHigh="0.53" Cadence="88" Label="Welle + #4"/>
+    <Ramp Duration="185" PowerLow="0.53" PowerHigh="0.41" Cadence="86" Label="Welle - #4"/>
+    <Ramp Duration="185" PowerLow="0.41" PowerHigh="0.53" Cadence="88" Label="Welle + #5"/>
+    <Ramp Duration="185" PowerLow="0.53" PowerHigh="0.41" Cadence="86" Label="Welle - #5"/>
+    <Ramp Duration="185" PowerLow="0.41" PowerHigh="0.53" Cadence="88" Label="Welle + #6"/>
+    <Ramp Duration="185" PowerLow="0.53" PowerHigh="0.41" Cadence="86" Label="Welle - #6"/>
+    <Ramp Duration="185" PowerLow="0.41" PowerHigh="0.53" Cadence="88" Label="Welle + #7"/>
+    <Ramp Duration="185" PowerLow="0.53" PowerHigh="0.41" Cadence="86" Label="Welle - #7"/>
+    <Ramp Duration="185" PowerLow="0.41" PowerHigh="0.53" Cadence="88" Label="Welle + #8"/>
+    <Ramp Duration="185" PowerLow="0.53" PowerHigh="0.41" Cadence="86" Label="Welle - #8"/>
+    <Ramp Duration="185" PowerLow="0.41" PowerHigh="0.53" Cadence="88" Label="Welle + #9"/>
+    <Ramp Duration="185" PowerLow="0.53" PowerHigh="0.41" Cadence="86" Label="Welle - #9"/>
+    <Ramp Duration="185" PowerLow="0.41" PowerHigh="0.53" Cadence="88" Label="Welle + #10"/>
+    <Ramp Duration="185" PowerLow="0.53" PowerHigh="0.41" Cadence="86" Label="Welle - #10"/>
+    <Ramp Duration="185" PowerLow="0.41" PowerHigh="0.53" Cadence="88" Label="Welle + #11"/>
+    <Ramp Duration="185" PowerLow="0.53" PowerHigh="0.41" Cadence="86" Label="Welle - #11"/>
+    <Ramp Duration="185" PowerLow="0.41" PowerHigh="0.53" Cadence="88" Label="Welle + #12"/>
+    <Ramp Duration="185" PowerLow="0.53" PowerHigh="0.41" Cadence="86" Label="Welle - #12"/>
+    <Cooldown Duration="480" PowerLow="0.45" PowerHigh="0.38" Cadence="80" Label="Ausrollen"/>
+  </workout>
+</workout_file>

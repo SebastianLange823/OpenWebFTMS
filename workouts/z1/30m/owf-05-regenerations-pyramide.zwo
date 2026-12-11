@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<workout_file>
+  <author>OpenWebFTMS</author>
+  <name>Z1 · 30m #5: Regenerations-Pyramide</name>
+  <description>Active Recovery (30 Min): Sanfter Aufbau bis 54% FTP mit ruhigem Ausrollen.</description>
+  <sportType>bike</sportType>
+  <tags>
+    <tag name="Z1"/>
+    <tag name="30min"/>
+    <tag name="Recovery"/>
+    <tag name="OpenWebFTMS"/>
+  </tags>
+  <workout>
+    <Warmup Duration="240" PowerLow="0.38" PowerHigh="0.42" Cadence="84" Label="Einrollen"/>
+    <SteadyState Duration="264" Power="0.44" Cadence="86" Label="Stufe 1"/>
+    <SteadyState Duration="264" Power="0.49" Cadence="88" Label="Stufe 2"/>
+    <SteadyState Duration="264" Power="0.54" Cadence="92" Label="Gipfel Z1"/>
+    <SteadyState Duration="264" Power="0.49" Cadence="88" Label="Stufe 2"/>
+    <SteadyState Duration="264" Power="0.44" Cadence="84" Label="Stufe 1"/>
+    <Cooldown Duration="240" PowerLow="0.44" PowerHigh="0.38" Cadence="80" Label="Ausrollen"/>
+  </workout>
+</workout_file>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<workout_file>
+  <author>OpenWebFTMS</author>
+  <name>Z3 · 30m #2: Sweet-Spot Intervalle</name>
+  <description>Tempo (30 Min): Effiziente Blöcke bei 88–90% FTP am oberen Ende der Zone 3.</description>
+  <sportType>bike</sportType>
+  <tags>
+    <tag name="Z3"/>
+    <tag name="30min"/>
+    <tag name="Tempo"/>
+    <tag name="OpenWebFTMS"/>
+  </tags>
+  <workout>
+    <Warmup Duration="240" PowerLow="0.5" PowerHigh="0.76" Cadence="88" Label="Warm-up"/>
+    <SteadyState Duration="450" Power="0.88" Cadence="90" Label="Sweet Spot #1"/>
+    <SteadyState Duration="150" Power="0.58" Cadence="84" Label="Erholung"/>
+    <SteadyState Duration="450" Power="0.9" Cadence="90" Label="Sweet Spot #2"/>
+    <Cooldown Duration="510" PowerLow="0.65" PowerHigh="0.42" Cadence="82" Label="Cool-down"/>
+  </workout>
+</workout_file>

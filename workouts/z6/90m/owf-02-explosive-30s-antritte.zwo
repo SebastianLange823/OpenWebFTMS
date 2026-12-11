@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<workout_file>
+  <author>OpenWebFTMS</author>
+  <name>Z6 · 90m #2: Explosive 30s-Antritte</name>
+  <description>Anaerobic Capacity (90 Min): Harte 30s-Spitzen bei 144% FTP für maximale anaerobe Leistung.</description>
+  <sportType>bike</sportType>
+  <tags>
+    <tag name="Z6"/>
+    <tag name="90min"/>
+    <tag name="Anaerobic"/>
+    <tag name="OpenWebFTMS"/>
+  </tags>
+  <workout>
+    <Warmup Duration="480" PowerLow="0.5" PowerHigh="0.78" Cadence="92" Label="Warm-up"/>
+    <IntervalsT Repeat="12" OnDuration="30" OffDuration="150" OnPower="1.44" OffPower="0.48" Cadence="108" CadenceResting="84" OnLabel="Max Z6 30s" OffLabel="Voll-Erholung"/>
+    <SteadyState Duration="2280" Power="0.64" Cadence="88" Label="Grundlage Z2"/>
+    <Cooldown Duration="480" PowerLow="0.58" PowerHigh="0.42" Cadence="82" Label="Cool-down"/>
+  </workout>
+</workout_file>

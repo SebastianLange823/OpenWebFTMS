@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<workout_file>
+  <author>OpenWebFTMS</author>
+  <name>FTP-Test: 20-Minuten-Klassiker</name>
+  <description>Aufwärmen mit 3× Sprints &amp; 5-Min-Vorbelastung, danach 20 Min All-Out (freier Widerstand) und Ausfahren. Berechnung: 20m-Ø × 0,95.</description>
+  <sportType>bike</sportType>
+  <ftpTestMethod>twenty_min</ftpTestMethod>
+  <tags>
+    <tag name="FTP-Test"/>
+    <tag name="20min"/>
+    <tag name="Klassiker"/>
+  </tags>
+  <workout>
+    <Warmup Duration="600" PowerLow="0.45" PowerHigh="0.65" Cadence="85" Label="Einrollen"/>
+    <IntervalsT Repeat="3" OnDuration="30" OffDuration="60" OnPower="1.15" OffPower="0.50" Cadence="100" OnLabel="Sprint" OffLabel="Locker"/>
+    <SteadyState Duration="300" Power="1.00" Cadence="90" Label="Vorbelastung (Schwelle)"/>
+    <SteadyState Duration="300" Power="0.50" Kind="interval_off" Label="Ausrollen vor Test"/>
+    <FreeRide Duration="1200" FlatRoad="1" Power="1.00" FtpTestInterval="1" Label="20-Min FTP-Test (All-Out)"/>
+    <Cooldown Duration="720" PowerLow="0.60" PowerHigh="0.40" Label="Ausfahren"/>
+  </workout>
+</workout_file>
