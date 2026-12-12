@@ -15,5 +15,5 @@ Alle funktionalen, architektonischen und betrieblichen Anforderungen von **OpenW
 | **009** | Trainingsstatistiken, Zeitpunkt-Inspektion & Zwei-Trainings-Vergleich | [spec.md](./009-session-statistics-and-comparison/spec.md) |
 | **010** | Veröffentlichung, Lizenzierung (`AGPLv3` + `CLA`), Footer & Impressum | [spec.md](./010-legal-license-impressum/spec.md) |
 | **011** | Automatisierte Abhängigkeits- & Sicherheitswartung (Dependabot & CI) | [spec.md](./011-dependency-maintenance/spec.md) |
-| **012** | Anwender-, Entwickler- und Administratorhandbuch (`doc/`) | [spec.md](./012-documentation-handbooks/spec.md) |
+| **012** | Anwender-, Entwickler- und Administratorhandbuch (`doc/`, inkl. DBML-Datenmodell) | [spec.md](./012-documentation-handbooks/spec.md) |
 | **013** | Geräte- & PWA-Installationsanleitung (`/anleitung` im Footer) | [spec.md](./013-device-guide-anleitung/spec.md) |

@@ -1,0 +1,307 @@
+// OpenWebFTMS — UML-/Datenmodell-Diagramm (DBML)
+// Quelle: src/domain/entities/*, src/infrastructure/persistence/*, src/application/ports/*
+// Kompatibel mit dbdiagram.io, dbdocs.io und VS Code DBML-Erweiterungen.
+
+Project OpenWebFTMS {
+  database_type: 'IndexedDB (web-ftms-db v2) & localStorage'
+  Note: '''
+    Local-First Daten- und Domänenmodell von OpenWebFTMS.
+    Persistente Daten liegen ausschließlich lokal im Browser
+    (IndexedDB "web-ftms-db" Version 2 und localStorage "web-ftms:*").
+    Eingebettete Arrays (samples, steps, ftpHistory) sind zur besseren
+    UML-/ER-Lesbarkeit als normalisierte Kind-Tabellen mit 1:n-Beziehung modelliert.
+  '''
+}
+
+// ============================================================================
+// Enums (Domain Value Types)
+// ============================================================================
+
+Enum session_status {
+  recording [note: 'Aktive Aufzeichnung im Cockpit']
+  paused [note: 'Pausierte oder zum späteren Fortsetzen geparkte Einheit']
+  completed [note: 'Abgeschlossene und gespeicherte Einheit']
+}
+
+Enum sync_status {
+  pending [note: 'Lokal gespeichert, noch nicht extern synchronisiert']
+  synced [note: 'Erfolgreich über SyncProvider übertragen']
+  failed [note: 'Synchronisation fehlgeschlagen']
+}
+
+Enum workout_source {
+  builtin [note: 'Zur Build-Zeit aus workouts/**/*.zwo gebündelt']
+  imported [note: 'Vom Nutzer per .zwo-Import in IndexedDB gespeichert']
+}
+
+Enum workout_step_kind {
+  warmup [note: 'Aufwärmphase (Rampe oder Steady)']
+  steady [note: 'Konstante Leistung (% FTP oder FixedPowerWatts)']
+  ramp [note: 'Lineare Leistungsrampe (Start -> Ende)']
+  interval_on [note: 'Belastungsintervall']
+  interval_off [note: 'Erholungsintervall']
+  cooldown [note: 'Abwärmphase']
+  freeride [note: 'Freies Fahren ohne ERG-Zwang (optional mit FreeRide-Power/FTP-Test)']
+}
+
+Enum ftp_test_method {
+  twenty_min [note: '20-Minuten-Test (0,95 x Durchschnittsleistung)']
+  ramp [note: 'Stufentest / Ramp (0,75 x beste volle Minute)']
+  two_by_eight_min [note: '2x8-Minuten-Test (0,90 x Mittelwert beider Intervalle)']
+}
+
+Enum theme_mode {
+  system [note: 'Folgt prefers-color-scheme des Betriebssystems']
+  light [note: 'Heller Material-UI-Modus']
+  dark [note: 'Dunkler Material-UI-Modus']
+}
+
+Enum control_mode {
+  erg [note: 'Ziel-Leistung in Watt (FTMS OpCode 0x05)']
+  resistance [note: 'Ziel-Widerstandsstufe (FTMS OpCode 0x04)']
+  slope [note: 'Steigungs-/Wind-Simulation (FTMS OpCode 0x11)']
+}
+
+Enum connection_state {
+  disconnected
+  connecting
+  connected
+  reconnecting
+  error
+}
+
+Enum domain_event_type {
+  TrainerConnected
+  TrainerDisconnected
+  HeartRateMonitorConnected
+  HeartRateMonitorDisconnected
+  SessionStarted
+  SessionCompleted
+}
+
+// ============================================================================
+// IndexedDB: web-ftms-db (Version 2)
+// ============================================================================
+
+Table training_sessions {
+  id varchar [pk, note: 'Generierte Session-ID, z. B. session-<timestamp>-<rand>']
+  trainer_name varchar [not null, note: 'Anzeigename des FTMS-Trainers oder Simulators']
+  started_at_iso varchar [not null, note: 'ISO-8601 Startzeitpunkt']
+  ended_at_iso varchar [null, note: 'ISO-8601 Endzeitpunkt (bei abgeschlossenen Sessions)']
+  elapsed_seconds int [not null, note: 'Aktive Trainingsdauer in Sekunden (ohne Pausen)']
+  total_distance_meters int [not null, note: 'Zurückgelegte Gesamtdistanz in Metern']
+  average_power_watts int [not null, note: 'Durchschnittsleistung in Watt']
+  max_power_watts int [not null, note: 'Maximale Leistung in Watt']
+  average_cadence_rpm int [not null, note: 'Durchschnittliche Trittfrequenz in U/min']
+  average_heart_rate_bpm int [null, note: 'Optionale Durchschnitts-HF in bpm']
+  max_heart_rate_bpm int [null, note: 'Optionale Maximal-HF in bpm']
+  status session_status [not null]
+  sync_status sync_status [not null, default: 'pending']
+  workout_id varchar [null, note: 'Optionale Referenz auf das ausgeführte Workout']
+  workout_name varchar [null, note: 'Snapshot des Workout-Namens zum Zeitpunkt der Fahrt']
+  workout_total_duration_seconds int [null, note: 'Soll-Gesamtdauer des geladenen Workouts']
+  workout_skip_offset_seconds int [null, note: 'Durch Block-Skip übersprungene Workout-Zeit']
+  workout_bias_percent int [null, note: 'Workout-Bias in Prozent (50..150)']
+
+  Note: 'IndexedDB ObjectStore "sessions" (keyPath: "id"). Enthält samples[] eingebettet.'
+}
+
+Table session_drafts {
+  draft_key varchar [pk, default: 'active-session-draft', note: 'Fester Schlüssel ACTIVE_DRAFT_KEY']
+  session_id varchar [not null, note: 'ID der laufenden/pausierten TrainingSession']
+  trainer_name varchar [not null]
+  started_at_iso varchar [not null]
+  ended_at_iso varchar [null]
+  elapsed_seconds int [not null]
+  total_distance_meters int [not null]
+  average_power_watts int [not null]
+  max_power_watts int [not null]
+  average_cadence_rpm int [not null]
+  average_heart_rate_bpm int [null]
+  max_heart_rate_bpm int [null]
+  status session_status [not null]
+  sync_status sync_status [not null]
+  workout_id varchar [null]
+  workout_name varchar [null]
+  workout_total_duration_seconds int [null]
+  workout_skip_offset_seconds int [null]
+  workout_bias_percent int [null]
+
+  Note: 'IndexedDB ObjectStore "drafts" (Out-of-line Key "active-session-draft") für Crash-Recovery alle 5 Samples sowie bei visibilitychange/pagehide/freeze.'
+}
+
+Table telemetry_samples {
+  id int [pk, increment, note: 'Logische Zeilen-ID für das ER-Modell (im JSON als Array-Index)']
+  session_id varchar [not null]
+  sample_index int [not null, note: 'Position im TrainingSession.samples-Array']
+  timestamp_ms bigint [not null, note: 'Unix-Zeitstempel in Millisekunden']
+  power_watts int [null, note: 'Momentanleistung (W)']
+  cadence_rpm float [null, note: 'Trittfrequenz (U/min)']
+  speed_kmh float [null, note: 'Geschwindigkeit (km/h)']
+  distance_meters float [null, note: 'Kumulierte Distanz (m)']
+  heart_rate_bpm int [null, note: 'Herzfrequenz (bpm) aus FTMS oder HRS']
+  resistance_level float [null, note: 'Aktuelle Widerstandsstufe']
+  elapsed_seconds int [null, note: 'Aktive Trainingszeit in Sekunden seit Session-Start']
+
+  indexes {
+    (session_id, sample_index) [unique]
+  }
+
+  Note: 'Domain-Entity TelemetrySample — in IndexedDB als eingebettetes Array samples[] innerhalb von sessions/drafts gespeichert.'
+}
+
+Table workouts {
+  id varchar [pk, note: 'Deterministisch "builtin-<slug>" oder importierte ID']
+  name varchar [not null]
+  author varchar [not null]
+  description text [not null]
+  tags_json json [not null, note: 'Array von Schlagwörtern (string[])']
+  total_duration_seconds int [not null, note: 'Summe aller Schrittdauern in Sekunden']
+  source workout_source [not null]
+  imported_at_iso varchar [null, note: 'ISO-8601 Importzeitpunkt (nur bei source=imported)']
+  ftp_test_method ftp_test_method [null, note: 'Gesetzt, falls Workout ein strukturiertes FTP-Test-Protokoll ist']
+
+  Note: 'IndexedDB ObjectStore "workouts" (keyPath: "id") für importierte .zwo-Workouts; wird zur Laufzeit in IndexedDbWorkoutRepository mit gebündelten builtin-Workouts aus workouts/**/*.zwo zusammengeführt.'
+}
+
+Table workout_steps {
+  id int [pk, increment, note: 'Logische Zeilen-ID für das ER-Modell']
+  workout_id varchar [not null]
+  step_id varchar [not null, note: 'WorkoutStep.id innerhalb des Workouts (z. B. step-1, ramp-warm)']
+  step_order int [not null, note: '0-basierte Reihenfolge im Workout.steps-Array']
+  kind workout_step_kind [not null]
+  label varchar [not null]
+  duration_seconds int [not null]
+  start_power_factor_ftp float [not null, note: 'Start-Leistungsfaktor relativ zum FTP (z. B. 0.75 = 75 %)']
+  end_power_factor_ftp float [not null, note: 'End-Leistungsfaktor relativ zum FTP']
+  fixed_power_watts int [null, note: 'Optionale feste Wattvorgabe unabhängig vom FTP (z. B. Ramp-Test)']
+  is_ftp_test_interval boolean [null, note: 'Markiert das Messintervall für FtpTestCalculator']
+  target_cadence_rpm int [null, note: 'Optionale Ziel-Trittfrequenz in U/min']
+
+  indexes {
+    (workout_id, step_order) [unique]
+  }
+
+  Note: 'Domain-Entity WorkoutStep — in IndexedDB bzw. dem Static-Payload als eingebettetes Array steps[] in Workout gespeichert.'
+}
+
+// ============================================================================
+// localStorage (web-ftms:*)
+// ============================================================================
+
+Table user_profiles {
+  storage_key varchar [pk, default: 'web-ftms:user-profile', note: 'localStorage-Schlüssel']
+  ftp_watts int [not null, default: 220, note: 'Aktueller Functional Threshold Power (W)']
+  weight_kg float [not null, default: 75, note: 'Körpergewicht (kg) für W/kg']
+  power_smoothing_seconds int [not null, default: 3, note: 'Erlaubte Werte: 1 | 3 | 10']
+
+  Note: 'Persistiert in localStorage unter "web-ftms:user-profile".'
+}
+
+Table ftp_measurements {
+  id varchar [pk]
+  profile_storage_key varchar [not null, default: 'web-ftms:user-profile']
+  measured_at_iso varchar [not null, note: 'ISO-8601 Messzeitpunkt']
+  method ftp_test_method [not null]
+  reference_power_watts int [not null, note: 'Gemessene Roh-/Intervall-Leistung (W)']
+  ftp_watts int [not null, note: 'Berechneter FTP-Wert (W)']
+
+  Note: 'Domain-Entity FtpMeasurement — eingebettet als ftpHistory[] in UserProfile.'
+}
+
+Table app_preferences {
+  storage_key varchar [pk, default: 'web-ftms:theme-mode', note: 'localStorage-Schlüssel']
+  theme_mode theme_mode [not null, default: 'system']
+
+  Note: 'UI-Darstellungspräferenz (useThemeMode) in localStorage.'
+}
+
+// ============================================================================
+// Laufzeit-Kontext (BLE-Hardware, Simulator & EventBus)
+// ============================================================================
+
+Table trainer_devices {
+  id varchar [pk, note: 'Laufzeit-Adapter-Kennung ("ble-ftms" oder "mock-trainer")']
+  trainer_name varchar [null, note: 'Gerätename nach Kopplung']
+  is_mock boolean [not null, note: 'true bei MockTrainerAdapter, false bei WebBluetoothFtmsAdapter']
+  connection_state connection_state [not null]
+  active_control_mode control_mode [not null, default: 'erg']
+  supports_speed boolean [not null, note: 'TrainerFeatures (0x2ACC)']
+  supports_cadence boolean [not null]
+  supports_distance boolean [not null]
+  supports_resistance_telemetry boolean [not null]
+  supports_power boolean [not null]
+  supports_heart_rate boolean [not null]
+  supports_resistance_control boolean [not null]
+  supports_erg_control boolean [not null]
+  supports_slope_control boolean [not null]
+  sim_wind_speed_mps float [null, note: 'SimulationParameters.windSpeedMetersPerSecond']
+  sim_grade_percent float [null, note: 'SimulationParameters.gradePercent']
+  sim_crr float [null, note: 'SimulationParameters.rollingResistanceCoefficient']
+  sim_cw float [null, note: 'SimulationParameters.windResistanceCoefficient']
+
+  Note: 'Flüchtiger Laufzeit-Zustand aus TrainerStatusSnapshot, TrainerFeatures & SimulationParameters (FTMS 0x1826).'
+}
+
+Table heart_rate_monitors {
+  id varchar [pk, note: 'Laufzeit-Adapter-Kennung ("ble-hrs")']
+  device_name varchar [null, note: 'Name des gekoppelten Pulsgurts']
+  connection_state connection_state [not null]
+  last_sample_timestamp_ms bigint [null, note: 'HeartRateSample.timestampMs']
+  last_heart_rate_bpm int [null, note: 'HeartRateSample.heartRateBpm']
+  sensor_contact_detected boolean [null, note: 'HeartRateSample.sensorContactDetected']
+  rr_intervals_ms_json json [null, note: 'HeartRateSample.rrIntervalsMs']
+
+  Note: 'Flüchtiger Laufzeit-Zustand aus HeartRateStatusSnapshot & HeartRateSample (HRS 0x180D).'
+}
+
+Table domain_events {
+  id int [pk, increment]
+  event_type domain_event_type [not null]
+  timestamp_ms bigint [not null]
+  session_id varchar [null, note: 'Gesetzt bei SessionStarted & SessionCompleted']
+  trainer_device_id varchar [null, note: 'Logische Quelle bei TrainerConnected/Disconnected']
+  heart_rate_monitor_id varchar [null, note: 'Logische Quelle bei HeartRateMonitorConnected/Disconnected']
+  reason varchar [null, note: 'Grund bei Disconnect-Ereignissen']
+  payload_json json [null, note: 'Zusätzliche Event-Nutzdaten (z. B. TrainerFeatures)']
+
+  Note: 'Flüchtige Ereignisse auf dem typsicheren EventBus (DomainEvent).'
+}
+
+// ============================================================================
+// Beziehungen (Kardinalitäten)
+// ============================================================================
+
+Ref: workouts.id < workout_steps.workout_id
+Ref: workouts.id < training_sessions.workout_id
+Ref: training_sessions.id < telemetry_samples.session_id
+Ref: training_sessions.id - session_drafts.session_id
+Ref: workouts.id < session_drafts.workout_id
+Ref: user_profiles.storage_key < ftp_measurements.profile_storage_key
+Ref: training_sessions.id < domain_events.session_id
+Ref: trainer_devices.id < domain_events.trainer_device_id
+Ref: heart_rate_monitors.id < domain_events.heart_rate_monitor_id
+
+// ============================================================================
+// Schichten- & Speicher-Gruppierung
+// ============================================================================
+
+TableGroup indexeddb_web_ftms_db {
+  training_sessions
+  session_drafts
+  telemetry_samples
+  workouts
+  workout_steps
+}
+
+TableGroup browser_local_storage {
+  user_profiles
+  ftp_measurements
+  app_preferences
+}
+
+TableGroup runtime_ble_and_events {
+  trainer_devices
+  heart_rate_monitors
+  domain_events
+}

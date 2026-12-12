@@ -7,7 +7,7 @@ Willkommen in der Dokumentation von **OpenWebFTMS**, einer kostenlosen, **Local-
 | Handbuch | Zielgruppe | Zentrale Inhalte |
 | --- | --- | --- |
 | **[Anwenderhandbuch](./anwenderhandbuch.md)** | Athleten & Endanwender | Browser-/PWA-Nutzung, Trainer- & Pulsgurt-Kopplung, Cockpit-HUD, Live-Leistungsgraph, manuelle Modi, `.zwo`-Workouts, FTP-Tests, Trainingshistorie, Einzelstatistik, Zwei-Trainings-Vergleich, `.tcx`/`.csv`-Export & Profil |
-| **[Entwicklerhandbuch](./entwicklerhandbuch.md)** | Entwickler & KI-Agenten | Clean Architecture (`domain`/`application`/`infrastructure`/`presentation`/`app`), Tech-Stack, BLE-FTMS/HRS-Protokolle, `.zwo`-Loader (`workouts/`), `web-ftms-db` IndexedDB-Schema, SDD-Workflow, `npm run verify` & AGPLv3/CLA |
+| **[Entwicklerhandbuch](./entwicklerhandbuch.md)** | Entwickler & KI-Agenten | Clean Architecture (`domain`/`application`/`infrastructure`/`presentation`/`app`), Tech-Stack, BLE-FTMS/HRS-Protokolle, `.zwo`-Loader (`workouts/`), `web-ftms-db` IndexedDB-Schema, UML-/Datenmodell in DBML ([datenmodell.dbml](./datenmodell.dbml)), SDD-Workflow, `npm run verify` & AGPLv3/CLA |
 | **[Administratorhandbuch](./administratorhandbuch.md)** | Administratoren & Self-Hoster | Docker- & Docker-Compose-Betrieb (`3003`/`3444`), HTTPS/TLS (`./certs/` & Self-Signed-Fallback), Nginx-Caching (`/sw.js`, `/_next/static/`), AWS S3 & CloudFront sowie Google Cloud (Cloud Storage + Cloud CDN / Firebase Hosting), Standard-Workouts erweitern, Impressum anpassen, Dependabot & Security-Audits |
 
 ## Weiterführende Projektunterlagen
