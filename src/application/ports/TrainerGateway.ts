@@ -1,3 +1,4 @@
+import type { DeviceInformation } from "../../domain/entities/DeviceInformation";
 import type { SimulationParameters, TelemetrySample } from "../../domain/entities/TelemetrySample";
 import type { TrainerFeatures } from "../../domain/entities/TrainerFeatures";
 
@@ -13,12 +14,14 @@ export interface TrainerStatusSnapshot {
   readonly trainerName: string | null;
   readonly isMock: boolean;
   readonly features: TrainerFeatures | null;
+  readonly deviceInfo?: DeviceInformation | undefined;
   readonly errorMessage?: string | undefined;
 }
 
 export interface TrainerConnection {
   connect(): Promise<TrainerStatusSnapshot>;
   disconnect(): Promise<void>;
+  resetSessionMetrics?(): Promise<void>;
   getStatus(): TrainerStatusSnapshot;
   subscribeStatus(listener: (status: TrainerStatusSnapshot) => void): () => void;
 }

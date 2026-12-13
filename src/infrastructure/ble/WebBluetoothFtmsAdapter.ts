@@ -11,11 +11,14 @@ import {
   type TrainerFeatures,
 } from "../../domain/entities/TrainerFeatures";
 import {
+  BATTERY_SERVICE_UUID,
+  DEVICE_INFORMATION_SERVICE_UUID,
   FTMS_CHARACTERISTIC_UUIDS,
   FTMS_SERVICE_UUID,
 } from "../../domain/protocols/ftms/constants";
 import {
   buildRequestControlCommand,
+  buildResetCommand,
   buildSetSimulationParametersCommand,
   buildSetTargetPowerCommand,
   buildSetTargetResistanceCommand,
@@ -25,6 +28,7 @@ import {
 import { parseFitnessMachineFeature } from "../../domain/protocols/ftms/fitnessMachineFeatureParser";
 import { parseIndoorBikeData } from "../../domain/protocols/ftms/indoorBikeDataParser";
 import type { EventBus } from "../../domain/services/EventBus";
+import { readBleDeviceInformation } from "./readBleDeviceInformation";
 
 const MAX_RECONNECT_ATTEMPTS = 3;
 const RECONNECT_DELAY_MS = 1500;
@@ -105,6 +109,7 @@ export class WebBluetoothFtmsAdapter
     try {
       const device = await navigator.bluetooth.requestDevice({
         filters: [{ services: [FTMS_SERVICE_UUID] }],
+        optionalServices: [DEVICE_INFORMATION_SERVICE_UUID, BATTERY_SERVICE_UUID],
       });
 
       this.device = device;
@@ -188,6 +193,18 @@ export class WebBluetoothFtmsAdapter
     await this.enqueueControlCommand(buildSetSimulationParametersCommand(params));
   }
 
+  async resetSessionMetrics(): Promise<void> {
+    if (!this.controlPointChar) {
+      return;
+    }
+    try {
+      await this.enqueueControlCommand(buildResetCommand());
+      await this.writeControlPoint(buildStartOrResumeCommand());
+    } catch {
+      // Some trainers do not support Reset (0x01); software baseline handles zeroing reliably
+    }
+  }
+
   private async establishGattSession(device: BluetoothDevice): Promise<void> {
     if (!device.gatt) {
       throw new Error("Selected Bluetooth device does not expose a GATT server.");
@@ -217,11 +234,13 @@ export class WebBluetoothFtmsAdapter
     }
 
     const trainerName = device.name ?? "FTMS Smart Trainer";
+    const deviceInfo = await readBleDeviceInformation(server, trainerName);
     this.updateStatus({
       state: "connected",
       trainerName,
       isMock: false,
       features,
+      deviceInfo,
     });
 
     this.eventBus.publish({

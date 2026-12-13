@@ -98,8 +98,16 @@ export function ImpressumView(props: ImpressumViewProps) {
               , das dem Projekt neben der Veröffentlichung unter AGPLv3 die langfristige
               Lizenz-Pflege ermöglicht.
             </p>
-            <p className="font-mono text-[11px] text-[#f26419] dark:text-[#fb923c]">
-              Quellcode &amp; Lizenztexte: [https://github.com/&lt;user&gt;/web-ftms]
+            <p className="font-mono text-[11px] text-[#5f6368] dark:text-[#9aa0a6]">
+              Quellcode &amp; Lizenztexte:{" "}
+              <a
+                href="https://github.com/SebastianLange823/OpenWebFTMS"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[#f26419] underline decoration-[#f26419]/50 underline-offset-2 transition hover:text-[#c2410c] dark:text-[#fb923c] dark:decoration-[#fb923c]/50 dark:hover:text-[#fdba74]"
+              >
+                https://github.com/SebastianLange823/OpenWebFTMS
+              </a>
             </p>
           </div>
         </section>

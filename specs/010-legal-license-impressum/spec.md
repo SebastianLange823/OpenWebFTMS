@@ -25,7 +25,7 @@ Regelt die Open-Source-Lizenzierung, Contributor Governance sowie die Bereitstel
      - Datenschutz-Kurzvermerk (*Local-First · Keine Server-Speicherung*)
      - Gut erreichbare Touch-Schaltfläche **„Impressum“** (`min-h-11`, `touch-manipulation`), die direkt zur Impressumsansicht führt, ohne eine laufende BLE-Verbindung oder Aufzeichnung zu unterbrechen.
 2. **Impressumsansicht (`src/presentation/components/ImpressumView.tsx` & `src/app/impressum/page.tsx`):**
-   - Zeigt klar strukturierte Pflichtangaben nach **§ 5 DDG** und **§ 18 Abs. 2 MStV** (mit eindeutig markierten Betreiber-Platzhaltern zum Ausfüllen vor dem produktiven Hosting), Lizenz- & Quellcode-Hinweise (**AGPLv3 + CLA**), den **Local-First-/Datenschutz-Hinweis** sowie einen Haftungsausschluss (Trainings-/Gesundheitshinweis + Gewährleistungsausschluss).
+   - Zeigt klar strukturierte Pflichtangaben nach **§ 5 DDG** und **§ 18 Abs. 2 MStV** (mit eindeutig markierten Betreiber-Platzhaltern zum Ausfüllen vor dem produktiven Hosting), Lizenz- & Quellcode-Hinweise (**AGPLv3 + CLA** inkl. offiziellem GitHub-Link `https://github.com/SebastianLange823/OpenWebFTMS`), den **Local-First-/Datenschutz-Hinweis** sowie einen Haftungsausschluss (Trainings-/Gesundheitshinweis + Gewährleistungsausschluss).
    - Sowohl direkt über den Footer im laufenden Cockpit (`activeSection = "impressum"`) als auch als eigenständige statische Route `/impressum` (`output: "export"`) aufrufbar.
 
 ---

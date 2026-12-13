@@ -3,6 +3,14 @@
   "version": "0.1.0",
   "private": true,
   "description": "Open-source Local-First FTMS Progressive Web App for smart indoor bike trainers",
+  "homepage": "https://github.com/SebastianLange823/OpenWebFTMS",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/SebastianLange823/OpenWebFTMS.git"
+  },
+  "bugs": {
+    "url": "https://github.com/SebastianLange823/OpenWebFTMS/issues"
+  },
   "license": "AGPL-3.0-or-later",
   "scripts": {
     "dev": "next dev",

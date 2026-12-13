@@ -9,6 +9,7 @@ export interface CockpitHUDProps {
   readonly sample: TelemetrySample | null;
   readonly smoothedPowerWatts: number;
   readonly elapsedSeconds: number;
+  readonly activeDistanceMeters: number;
   readonly recordingState: RecordingState;
   readonly isConnected: boolean;
   readonly wakeLockActive: boolean;
@@ -53,6 +54,7 @@ export function CockpitHUD(props: CockpitHUDProps) {
     sample,
     smoothedPowerWatts,
     elapsedSeconds,
+    activeDistanceMeters,
     recordingState,
     isConnected,
     wakeLockActive,
@@ -64,12 +66,11 @@ export function CockpitHUD(props: CockpitHUDProps) {
     onFinishRecording,
   } = props;
 
+  const isActiveSession = recordingState !== "idle";
   const zone = calculatePowerZone(smoothedPowerWatts, userProfile.ftpWatts);
   const zoneStyle = ZONE_STYLE_MAP[zone.accentToken];
-  const distanceKm =
-    sample?.distanceMeters !== undefined ? (sample.distanceMeters / 1000).toFixed(2) : "0.00";
-  const displayedSeconds =
-    recordingState !== "idle" ? elapsedSeconds : (sample?.elapsedSeconds ?? 0);
+  const distanceKm = isActiveSession ? (activeDistanceMeters / 1000).toFixed(2) : "0.00";
+  const displayedSeconds = isActiveSession ? elapsedSeconds : 0;
 
   return (
     <section>
@@ -91,7 +92,9 @@ export function CockpitHUD(props: CockpitHUDProps) {
             </span>
           </div>
           <p className="mt-1.5 flex items-baseline gap-1 font-mono text-3xl font-light tracking-tight text-[#141414] tabular-nums sm:text-4xl dark:text-[#f4f4f5]">
-            <span>{sample?.powerWatts !== undefined ? smoothedPowerWatts : "--"}</span>
+            <span>
+              {sample?.powerWatts !== undefined ? smoothedPowerWatts : isActiveSession ? 0 : "--"}
+            </span>
             <span className="text-xs font-normal text-[#737373] sm:text-sm dark:text-[#9ca3af]">
               W
             </span>
@@ -106,7 +109,7 @@ export function CockpitHUD(props: CockpitHUDProps) {
             </p>
           </div>
           <p className="mt-1.5 flex items-baseline gap-1 font-mono text-3xl font-light tracking-tight text-[#141414] tabular-nums sm:text-4xl dark:text-[#f4f4f5]">
-            <span>{sample?.cadenceRpm ?? "--"}</span>
+            <span>{sample?.cadenceRpm ?? (isActiveSession ? 0 : "--")}</span>
             <span className="text-xs font-normal text-[#737373] sm:text-sm dark:text-[#9ca3af]">
               RPM
             </span>
@@ -121,7 +124,13 @@ export function CockpitHUD(props: CockpitHUDProps) {
             </p>
           </div>
           <p className="mt-1.5 flex items-baseline gap-1 font-mono text-3xl font-light tracking-tight text-[#141414] tabular-nums sm:text-4xl dark:text-[#f4f4f5]">
-            <span>{sample?.speedKmh !== undefined ? sample.speedKmh.toFixed(1) : "--"}</span>
+            <span>
+              {sample?.speedKmh !== undefined
+                ? sample.speedKmh.toFixed(1)
+                : isActiveSession
+                  ? "0.0"
+                  : "--"}
+            </span>
             <span className="text-xs font-normal text-[#737373] sm:text-sm dark:text-[#9ca3af]">
               km/h
             </span>
@@ -157,7 +166,7 @@ export function CockpitHUD(props: CockpitHUDProps) {
             )}
           </div>
           <p className="mt-1.5 flex items-baseline gap-1 font-mono text-3xl font-light tracking-tight text-[#141414] tabular-nums sm:text-4xl dark:text-[#f4f4f5]">
-            <span>{sample?.heartRateBpm ?? "--"}</span>
+            <span>{sample?.heartRateBpm ?? (isActiveSession ? 0 : "--")}</span>
             <span className="text-xs font-normal text-[#737373] sm:text-sm dark:text-[#9ca3af]">
               bpm
             </span>

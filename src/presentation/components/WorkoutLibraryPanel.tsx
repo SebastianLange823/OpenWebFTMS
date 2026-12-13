@@ -13,16 +13,20 @@ import {
   type WorkoutDurationFilter,
   type WorkoutZoneFilter,
 } from "../../domain/services/WorkoutSearch";
+import type { WorkoutBatchImportReport } from "../hooks/useTrainerSession";
 import {
   FREERIDE_PREVIEW_FILL,
   getWorkoutFactorStyle,
 } from "../styles/workoutZoneStyles";
+import { readFilesAsText } from "../utils/readTextFiles";
 
 export interface WorkoutLibraryPanelProps {
   readonly workouts: readonly Workout[];
   readonly activeWorkoutId: string | null;
   readonly ftpWatts: number;
-  readonly onImportZwo: (xmlContent: string, filename: string) => Promise<void>;
+  readonly onImportZwoBatch: (
+    files: readonly { readonly filename: string; readonly content: string }[],
+  ) => Promise<WorkoutBatchImportReport>;
   readonly onSelectWorkout: (workout: Workout) => void;
   readonly onDeleteWorkout: (workoutId: string) => Promise<void>;
 }
@@ -109,7 +113,7 @@ export function WorkoutLibraryPanel(props: WorkoutLibraryPanelProps) {
     workouts,
     activeWorkoutId,
     ftpWatts,
-    onImportZwo,
+    onImportZwoBatch,
     onSelectWorkout,
     onDeleteWorkout,
   } = props;
@@ -118,8 +122,8 @@ export function WorkoutLibraryPanel(props: WorkoutLibraryPanelProps) {
   const [durationFilter, setDurationFilter] = useState<WorkoutDurationFilter>("all");
   const [zoneFilter, setZoneFilter] = useState<WorkoutZoneFilter>("all");
   const [rampIncrement, setRampIncrement] = useState<RampStepIncrementWatts>(20);
+  const [batchReport, setBatchReport] = useState<WorkoutBatchImportReport | null>(null);
   const [importError, setImportError] = useState<string | null>(null);
-  const [importSuccess, setImportSuccess] = useState<string | null>(null);
   const [isDragging, setIsDragging] = useState(false);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
@@ -142,24 +146,26 @@ export function WorkoutLibraryPanel(props: WorkoutLibraryPanelProps) {
     [resolvedWorkouts, searchQuery, durationFilter, zoneFilter],
   );
 
-  const handleFile = async (file: File) => {
+  const handleFiles = async (files: FileList | readonly File[]) => {
     setImportError(null);
-    setImportSuccess(null);
+    setBatchReport(null);
     try {
-      const text = await file.text();
-      await onImportZwo(text, file.name);
-      setImportSuccess(`Workout „${file.name}“ erfolgreich importiert.`);
+      const payloads = await readFilesAsText(files);
+      if (payloads.length === 0) {
+        return;
+      }
+      const report = await onImportZwoBatch(payloads);
+      setBatchReport(report);
     } catch (err) {
       setImportError(
-        err instanceof Error ? err.message : "Die .zwo-Datei konnte nicht eingelesen werden.",
+        err instanceof Error ? err.message : "Die .zwo-Dateien konnten nicht eingelesen werden.",
       );
     }
   };
 
   const handleFileChange = (e: ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (file) {
-      void handleFile(file);
+    if (e.target.files && e.target.files.length > 0) {
+      void handleFiles(e.target.files);
     }
     e.target.value = "";
   };
@@ -167,9 +173,8 @@ export function WorkoutLibraryPanel(props: WorkoutLibraryPanelProps) {
   const handleDrop = (e: DragEvent<HTMLDivElement>) => {
     e.preventDefault();
     setIsDragging(false);
-    const file = e.dataTransfer.files[0];
-    if (file) {
-      void handleFile(file);
+    if (e.dataTransfer.files.length > 0) {
+      void handleFiles(e.dataTransfer.files);
     }
   };
 
@@ -191,6 +196,7 @@ export function WorkoutLibraryPanel(props: WorkoutLibraryPanelProps) {
           <input
             ref={fileInputRef}
             type="file"
+            multiple
             accept=".zwo,application/xml,text/xml"
             onChange={handleFileChange}
             className="hidden"
@@ -201,7 +207,7 @@ export function WorkoutLibraryPanel(props: WorkoutLibraryPanelProps) {
             onClick={() => fileInputRef.current?.click()}
             className="min-h-11 touch-manipulation rounded-full bg-[#141414] px-5 py-2.5 text-sm font-medium text-white shadow-xs transition hover:bg-[#f26419] active:scale-95 dark:bg-[#f4f4f5] dark:text-[#141414] dark:hover:bg-[#fb923c]"
           >
-            .zwo-Datei importieren
+            .zwo-Dateien importieren
           </button>
         </div>
 
@@ -219,7 +225,7 @@ export function WorkoutLibraryPanel(props: WorkoutLibraryPanelProps) {
               : "border-[#e5e5e7] bg-[#f7f7f8] text-[#737373] dark:border-[#2a2c35] dark:bg-[#1f2128] dark:text-[#9ca3af]"
           }`}
         >
-          .zwo-Datei hierher ziehen oder oben auswählen (wird lokal in IndexedDB gespeichert ·
+          Eine oder mehrere .zwo-Dateien hierher ziehen oder oben auswählen (lokal in IndexedDB ·
           Standard-Workouts liegen unter <code className="font-mono">workouts/</code>)
         </div>
 
@@ -232,10 +238,30 @@ export function WorkoutLibraryPanel(props: WorkoutLibraryPanelProps) {
           </p>
         )}
 
-        {importSuccess && (
-          <p className="mt-3 rounded-xl border border-[#ceead6] bg-[#e6f4ea] px-3.5 py-2 text-xs font-medium text-[#137333] dark:border-[#1e4620] dark:bg-[#0f3a1e] dark:text-[#81c995]">
-            {importSuccess}
-          </p>
+        {batchReport && (
+          <div
+            className={`mt-3 rounded-xl border px-3.5 py-2 text-xs ${
+              batchReport.failedFiles.length > 0
+                ? "border-amber-200 bg-amber-50 text-amber-900 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-200"
+                : "border-[#ceead6] bg-[#e6f4ea] text-[#137333] dark:border-[#1e4620] dark:bg-[#0f3a1e] dark:text-[#81c995]"
+            }`}
+          >
+            <p className="font-medium">
+              {batchReport.importedCount} von {batchReport.totalFiles} .zwo-Datei(en) importiert
+              {batchReport.failedFiles.length > 0
+                ? ` · ${batchReport.failedFiles.length} fehlerhaft`
+                : "."}
+            </p>
+            {batchReport.failedFiles.length > 0 && (
+              <ul className="mt-1 list-disc space-y-0.5 pl-4">
+                {batchReport.failedFiles.map((f) => (
+                  <li key={f.filename}>
+                    <span className="font-mono">{f.filename}</span>: {f.reason}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
         )}
 
         {/* Material Search Bar */}

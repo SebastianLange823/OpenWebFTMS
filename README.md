@@ -2,6 +2,8 @@
 
 An open-source, **Local-First**, offline-capable Progressive Web App (PWA) for controlling smart indoor bike trainers and recording telemetry over the Bluetooth Low Energy **Fitness Machine Service (FTMS)** standard (`0x1826`).
 
+- **Repository:** [https://github.com/SebastianLange823/OpenWebFTMS](https://github.com/SebastianLange823/OpenWebFTMS)
+
 ## Core Principles
 
 - **Free & Open Source (AGPLv3 + CLA):** Licensed under the **GNU Affero General Public License v3.0 (`AGPL-3.0-or-later`)** in combination with our Contributor License Agreement ([CLA.md](./CLA.md)); no cloud lock-in, no user accounts, no tracking.

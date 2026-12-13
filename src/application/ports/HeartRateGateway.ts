@@ -1,3 +1,4 @@
+import type { DeviceInformation } from "../../domain/entities/DeviceInformation";
 import type { HeartRateSample } from "../../domain/protocols/hrs/heartRateMeasurementParser";
 
 export type HeartRateConnectionState =
@@ -10,6 +11,7 @@ export type HeartRateConnectionState =
 export interface HeartRateStatusSnapshot {
   readonly state: HeartRateConnectionState;
   readonly deviceName: string | null;
+  readonly deviceInfo?: DeviceInformation | undefined;
   readonly errorMessage?: string | undefined;
 }
 

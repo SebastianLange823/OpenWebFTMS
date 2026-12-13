@@ -180,4 +180,47 @@ describe("RecordSessionUseCase", () => {
     expect(repo.draft?.elapsedSeconds).toBe(4);
     expect(repo.draft?.status).toBe("recording");
   });
+
+  it("AC-01: zeroes out pre-existing trainer odometer distance on start and stays monotonic on reconnect", async () => {
+    const repo = new InMemorySessionRepository();
+    const bus = new EventBus();
+    const useCase = new RecordSessionUseCase(repo, bus);
+
+    useCase.start("Elite XT", 10_000);
+
+    // Elite XT starts streaming pre-existing internal odometer of 4250 m
+    const first = await useCase.recordSample({
+      timestampMs: 10_000,
+      powerWatts: 180,
+      distanceMeters: 4250,
+      elapsedSeconds: 300,
+    });
+    expect(first?.elapsedSeconds).toBe(0);
+    expect(first?.distanceMeters).toBe(0);
+
+    const second = await useCase.recordSample({
+      timestampMs: 15_000,
+      powerWatts: 200,
+      distanceMeters: 4265,
+      elapsedSeconds: 305,
+    });
+    expect(second?.distanceMeters).toBe(15);
+
+    const third = await useCase.recordSample({
+      timestampMs: 20_000,
+      powerWatts: 210,
+      distanceMeters: 4300,
+      elapsedSeconds: 310,
+    });
+    expect(third?.distanceMeters).toBe(50);
+
+    // Mid-session trainer reboot/reconnect drops counter back to 10 m
+    const afterReconnect = await useCase.recordSample({
+      timestampMs: 25_000,
+      powerWatts: 210,
+      distanceMeters: 10,
+      elapsedSeconds: 10,
+    });
+    expect(afterReconnect?.distanceMeters).toBe(60);
+  });
 });

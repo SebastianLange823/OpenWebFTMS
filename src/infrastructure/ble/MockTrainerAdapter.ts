@@ -100,6 +100,15 @@ export class MockTrainerAdapter
       trainerName: "Virtual FTMS Simulator",
       isMock: true,
       features: MOCK_FEATURES,
+      deviceInfo: {
+        deviceName: "Virtual FTMS Simulator",
+        manufacturerName: "OpenWebFTMS Virtual Lab",
+        modelNumber: "Mock-FTMS-v1",
+        hardwareRevision: "Virtual-Rev-1",
+        firmwareRevision: "1.0.0-sim",
+        softwareRevision: "OpenWebFTMS Simulator",
+        batteryLevelPercent: 100,
+      },
     });
 
     this.eventBus.publish({
@@ -149,6 +158,12 @@ export class MockTrainerAdapter
   async setSimulationParameters(params: SimulationParameters): Promise<void> {
     this.controlMode = "slope";
     this.slopePercent = Math.max(-25, Math.min(25, params.gradePercent));
+  }
+
+  async resetSessionMetrics(): Promise<void> {
+    this.elapsedSeconds = 0;
+    this.totalDistanceMeters = 0;
+    this.tickCount = 0;
   }
 
   private startTelemetryLoop(): void {

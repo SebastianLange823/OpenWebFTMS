@@ -41,7 +41,9 @@ Im Panel **„Verbundene Geräte“** lassen sich Trainer und Pulsgurt koppeln u
 - **BLE-Trainer koppeln (`0x1826`):** Öffnet den Browser-Auswahldialog für smarte FTMS-Hometrainer. Unterstützte Modi (ERG, Widerstand, Steigung) werden automatisch über *Fitness Machine Feature* (`0x2ACC`) erkannt.
 - **Simulator starten:** Verbindet sofort den virtuellen Hardware-Simulator – ideal zum Testen ohne physischen Trainer.
 - **♥ Pulsgurt koppeln (`0x180D`):** Verbindet parallel einen separaten BLE-Herzfrequenzsensor (Brustgurt/Armband). Frische externe Pulswerte haben Vorrang vor fehlenden oder älteren Trainer-Werten.
+- **Geräteinformationen (`0x180A` / `0x180F` / `0x2ACC`):** Bei verbundenem Trainer oder Pulsgurt lassen sich über **„Geräteinfo anzeigen“** Hersteller, Modell, Firmware-/Hardware-Version, Seriennummer, Batteriestand sowie erkannte FTMS-Funktionen einsehen.
 - **Einklappen / Ausklappen:** Ein Tipp auf die Kopfzeile **„Verbundene Geräte“** reduziert das Panel auf eine kompakte Statuszeile mit Verbindungs-Badges und Live-Puls (`♥ bpm`).
+- **Nullsetzung bei Trainingsstart:** Vor dem Start bleiben Trainingszeit (`00:00`) und Distanz (`0.00 km`) bei `0`; beim Start einer neuen Einheit werden alle Cockpit-Werte sowie eventuelle Vor-Kilometerstände des Trainers automatisch auf `0` genullt.
 
 ---
 
@@ -94,7 +96,8 @@ Im Tab **Historie** findest du alle lokal gespeicherten Einheiten:
 - **Einzelstatistik („Statistik“):** Öffnet die Detailauswertung mit KPI-Karten (Ø-/Max-Leistung, Ø-Kadenz, Ø-/Max-Puls, Dauer, Distanz) und einem interaktiven Leistungsgraphen. **Klick/Tap auf einen beliebigen Zeitpunkt** im Graphen zeigt exakt für diesen Moment Zeit, Watt + Leistungszone, Kadenz, Puls, Geschwindigkeit und Distanz.
 - **Zwei Trainings vergleichen:** Setze bei bis zu zwei Einheiten das Häkchen (**A** und **B**) und klicke auf **„2 Trainings vergleichen“**. Es erscheinen eine Gegenüberstellung mit Delta-Werten ($\Delta = A - B$), ein gemeinsam skaliertes Überlagerungsdiagramm (A in Blau, B in Violett) sowie eine synchronisierte Zeitpunkt-Inspektion per Klick.
 - **Wiederaufnahme aus der Historie:** Unvollständige bzw. unterbrochene Einheiten (`Nicht abgeschlossen`) oder Crash-Recovery-Entwürfe lassen sich über **„Fortsetzen“** bzw. **„Training fortsetzen“** direkt wieder ins Cockpit laden (inkl. bisheriger Messpunkte, Zeit, Distanz und geladenem `.zwo`-Workout); laufende oder pausierte Fahrten können zudem über **„Später fortsetzen“** sauber in der Historie geparkt werden.
-- **Standard-Export:** Jede Einheit lässt sich als **`.tcx`** (inkl. Leistung, Kadenz, Puls, Distanz) oder **`.csv`** herunterladen und in Plattformen wie Strava, Intervals.icu oder GoldenCheetah importieren.
+- **Standard-Export & Sammel-Export:** Jede Einheit lässt sich einzeln als **`.tcx`** (inkl. Leistung, Kadenz, Puls, Distanz) oder **`.csv`** herunterladen. Über **„Alle als .tcx exportieren“** werden alle Einheiten als einzelne `.tcx`-Dateien exportiert (auf unterstützten Desktop-/Android-Browsern direkt in einen gewählten Zielordner, sonst als gestaffelte Einzel-Downloads).
+- **`.tcx`-Re-Import (Einzel- & Massenimport):** Vorhandene bzw. exportierte **`.tcx`**-Dateien lassen sich jederzeit einzeln oder als Stapel (**„.tcx importieren“** / Drag & Drop) wieder in die lokale Historie importieren (inkl. Duplikats-Erkennung). Auch der `.zwo`-Workout-Import unterstützt den Massenimport mehrerer Dateien gleichzeitig.
 
 ---
 

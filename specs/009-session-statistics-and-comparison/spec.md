@@ -13,7 +13,7 @@ Erweitert **FR-16** (*Lokale Datenhaltung*), **Spec 003** (*Trainingshistorie*),
    - **Durchschnittliche Leistung (`Ø W`)** sowie Maximalleistung (`Max W`)
    - **Durchschnittliche Kadenz (`Ø RPM`)**
    - **Durchschnittliche Herzfrequenz (`Ø bpm`)** sowie Maximal-Herzfrequenz (`Max bpm`, falls Pulsdaten aufgezeichnet wurden; sonst `–`)
-   - **Trainingsdauer (`mm:ss` / `hh:mm:ss`)**, **Gesamtdistanz (`km`)**, Trainername, Datum/Uhrzeit sowie Export-Aktionen (`.tcx`, `.csv`).
+   - **Trainingsdauer (`mm:ss` / `hh:mm:ss`)**, **Gesamtdistanz (`km`)**, Trainername, Datum/Uhrzeit sowie Export-Aktionen (`.tcx`, `.csv`; re-importierte `.tcx`-Einheiten nach [Spec 014](../014-history-tcx-import-bulk-export/spec.md) stehen ebenfalls vollständig für Detailstatistik & Vergleich zur Verfügung).
 3. **Leistungsgraph mit interaktiver Zeitpunkt-Inspektion (Klick / Tap):**
    - Zeigt den vollständigen Leistungsgraphen (`PowerChart`) der ausgewählten Einheit ab `0 min` über die Gesamtdauer der Fahrt (Watt auf der linken Y-Achse, optionale Herzfrequenz `bpm` auf der rechten Y-Achse, Zeit in Minuten auf der X-Achse).
    - **Klick / Tap auf einen Zeitpunkt im Graphen:**

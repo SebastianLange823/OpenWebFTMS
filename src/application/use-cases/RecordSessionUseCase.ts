@@ -30,6 +30,7 @@ export class RecordSessionUseCase {
     samplesSinceDraftSave: number;
     maxDistanceMeters: number;
     lastRawDistanceMeters: number | null;
+    distanceBaselineMeters: number | null;
     distanceOffsetMeters: number;
     workoutContext: WorkoutContextSnapshot;
   } | null = null;
@@ -57,6 +58,7 @@ export class RecordSessionUseCase {
       samplesSinceDraftSave: 0,
       maxDistanceMeters: 0,
       lastRawDistanceMeters: null,
+      distanceBaselineMeters: null,
       distanceOffsetMeters: 0,
       workoutContext,
     };
@@ -100,6 +102,7 @@ export class RecordSessionUseCase {
       samplesSinceDraftSave: 0,
       maxDistanceMeters,
       lastRawDistanceMeters: null,
+      distanceBaselineMeters: null,
       distanceOffsetMeters: 0,
       workoutContext,
     };
@@ -137,16 +140,27 @@ export class RecordSessionUseCase {
 
     let effectiveDistanceMeters = sample.distanceMeters;
     if (sample.distanceMeters !== undefined) {
-      if (
-        (this.activeSession.lastRawDistanceMeters !== null &&
-          sample.distanceMeters < this.activeSession.lastRawDistanceMeters) ||
-        (this.activeSession.lastRawDistanceMeters === null &&
-          sample.distanceMeters < this.activeSession.maxDistanceMeters)
-      ) {
+      if (this.activeSession.lastRawDistanceMeters === null) {
+        if (this.activeSession.maxDistanceMeters === 0) {
+          // Brand new session: zero out any pre-existing trainer odometer (e.g. Elite XT)
+          this.activeSession.distanceBaselineMeters = sample.distanceMeters;
+          this.activeSession.distanceOffsetMeters = 0;
+        } else {
+          this.activeSession.distanceBaselineMeters = 0;
+          if (sample.distanceMeters < this.activeSession.maxDistanceMeters) {
+            this.activeSession.distanceOffsetMeters = this.activeSession.maxDistanceMeters;
+          }
+        }
+      } else if (sample.distanceMeters < this.activeSession.lastRawDistanceMeters) {
+        // Trainer disconnected/reset mid-session: continue monotonically from previous max
+        this.activeSession.distanceBaselineMeters = 0;
         this.activeSession.distanceOffsetMeters = this.activeSession.maxDistanceMeters;
       }
+
       this.activeSession.lastRawDistanceMeters = sample.distanceMeters;
-      effectiveDistanceMeters = sample.distanceMeters + this.activeSession.distanceOffsetMeters;
+      const baseline = this.activeSession.distanceBaselineMeters ?? 0;
+      effectiveDistanceMeters =
+        Math.max(0, sample.distanceMeters - baseline) + this.activeSession.distanceOffsetMeters;
       if (effectiveDistanceMeters > this.activeSession.maxDistanceMeters) {
         this.activeSession.maxDistanceMeters = effectiveDistanceMeters;
       }

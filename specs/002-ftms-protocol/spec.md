@@ -11,6 +11,8 @@ Covers **FR-01**, **FR-02**, **FR-11**, **FR-12**, **NFR-04**, **NFR-07**.
 | Indoor Bike Data | `0x2AD2` | `00002ad2-0000-1000-8000-00805f9b34fb` | Notify |
 | Fitness Machine Control Point | `0x2AD9` | `00002ad9-0000-1000-8000-00805f9b34fb` | Write, Indicate |
 | Fitness Machine Status | `0x2ADA` | `00002ada-0000-1000-8000-00805f9b34fb` | Notify |
+| Device Information Service *(optional)* | `0x180A` | `0000180a-0000-1000-8000-00805f9b34fb` | Primary Service (Read `0x2A24`–`0x2A29`, siehe [Spec 015](../015-session-zero-reset-and-device-info/spec.md)) |
+| Battery Service *(optional)* | `0x180F` | `0000180f-0000-1000-8000-00805f9b34fb` | Primary Service (Read `0x2A19`, siehe [Spec 015](../015-session-zero-reset-and-device-info/spec.md)) |
 
 ## 2. Fitness Machine Feature (`0x2ACC`) Layout
 

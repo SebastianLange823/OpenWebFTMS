@@ -13,6 +13,7 @@ import {
   type BrowserSupportReport,
 } from "../infrastructure/browser/BrowserCompatibility";
 import { BrowserBackgroundKeepaliveAdapter } from "../infrastructure/browser/BrowserBackgroundKeepaliveAdapter";
+import { BrowserDirectoryExportAdapter } from "../infrastructure/browser/BrowserDirectoryExportAdapter";
 import { BrowserWakeLockAdapter } from "../infrastructure/browser/BrowserWakeLockAdapter";
 import { CsvExporter } from "../infrastructure/export/CsvExporter";
 import { TcxExporter } from "../infrastructure/export/TcxExporter";
@@ -70,6 +71,7 @@ export function CockpitApp({ bundledWorkouts }: CockpitAppProps) {
     const workoutRepository = new IndexedDbWorkoutRepository(bundledWorkouts);
     const wakeLock = new BrowserWakeLockAdapter();
     const backgroundKeepalive = new BrowserBackgroundKeepaliveAdapter();
+    const directoryExport = new BrowserDirectoryExportAdapter();
 
     const exporterRegistry = new ExporterRegistry();
     exporterRegistry.register(new TcxExporter());
@@ -84,6 +86,7 @@ export function CockpitApp({ bundledWorkouts }: CockpitAppProps) {
       sessionRepository,
       workoutRepository,
       exportSessionUseCase,
+      directoryExport,
       wakeLock,
       backgroundKeepalive,
       bundledWorkouts,
@@ -249,6 +252,7 @@ export function CockpitApp({ bundledWorkouts }: CockpitAppProps) {
                 sample={session.latestSample}
                 smoothedPowerWatts={session.smoothedPowerWatts}
                 elapsedSeconds={session.elapsedSeconds}
+                activeDistanceMeters={session.activeDistanceMeters}
                 recordingState={session.recordingState}
                 isConnected={isConnected}
                 wakeLockActive={session.wakeLockActive}
@@ -293,7 +297,7 @@ export function CockpitApp({ bundledWorkouts }: CockpitAppProps) {
             workouts={session.workouts}
             activeWorkoutId={session.loadedWorkout?.id ?? null}
             ftpWatts={session.userProfile.ftpWatts}
-            onImportZwo={session.importZwoWorkout}
+            onImportZwoBatch={session.importZwoWorkouts}
             onSelectWorkout={(workout) => {
               session.selectWorkout(workout);
               setActiveSection("training");
@@ -309,6 +313,8 @@ export function CockpitApp({ bundledWorkouts }: CockpitAppProps) {
             ftpWatts={session.userProfile.ftpWatts}
             supportedFormats={session.supportedExportFormats}
             onExport={session.exportSession}
+            onExportAllTcx={session.exportAllSessionsAsTcx}
+            onImportTcxFiles={session.importTcxFiles}
             onDelete={(id) => void session.deleteSession(id)}
             onSaveDraft={() => void session.saveRecoveredDraft()}
             onDiscardDraft={() => void session.discardRecoveredDraft()}

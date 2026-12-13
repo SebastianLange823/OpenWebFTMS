@@ -17,3 +17,5 @@ Alle funktionalen, architektonischen und betrieblichen Anforderungen von **OpenW
 | **011** | Automatisierte Abhängigkeits- & Sicherheitswartung (Dependabot & CI) | [spec.md](./011-dependency-maintenance/spec.md) |
 | **012** | Anwender-, Entwickler- und Administratorhandbuch (`doc/`, inkl. DBML-Datenmodell) | [spec.md](./012-documentation-handbooks/spec.md) |
 | **013** | Geräte- & PWA-Installationsanleitung (`/anleitung` im Footer) | [spec.md](./013-device-guide-anleitung/spec.md) |
+| **014** | Historie: `.tcx`-Import, Massenimport & Alle-als-`.tcx`-Export | [spec.md](./014-history-tcx-import-bulk-export/spec.md) |
+| **015** | Nullsetzung beim Trainingsstart & Geräteinfo (`0x180A`/`0x180F`) | [spec.md](./015-session-zero-reset-and-device-info/spec.md) |

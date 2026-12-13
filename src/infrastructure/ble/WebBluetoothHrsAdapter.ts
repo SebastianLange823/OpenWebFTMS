@@ -3,6 +3,10 @@ import type {
   HeartRateStatusSnapshot,
 } from "../../application/ports/HeartRateGateway";
 import {
+  BATTERY_SERVICE_UUID,
+  DEVICE_INFORMATION_SERVICE_UUID,
+} from "../../domain/protocols/ftms/constants";
+import {
   HRS_CHARACTERISTIC_UUIDS,
   HRS_SERVICE_UUID,
 } from "../../domain/protocols/hrs/constants";
@@ -11,6 +15,7 @@ import {
   type HeartRateSample,
 } from "../../domain/protocols/hrs/heartRateMeasurementParser";
 import type { EventBus } from "../../domain/services/EventBus";
+import { readBleDeviceInformation } from "./readBleDeviceInformation";
 
 const MAX_RECONNECT_ATTEMPTS = 3;
 const RECONNECT_DELAY_MS = 1500;
@@ -68,6 +73,7 @@ export class WebBluetoothHrsAdapter implements HeartRateGateway {
     try {
       const device = await navigator.bluetooth.requestDevice({
         filters: [{ services: [HRS_SERVICE_UUID] }],
+        optionalServices: [DEVICE_INFORMATION_SERVICE_UUID, BATTERY_SERVICE_UUID],
       });
 
       this.device = device;
@@ -144,9 +150,11 @@ export class WebBluetoothHrsAdapter implements HeartRateGateway {
     this.measurementChar = hrChar;
 
     const deviceName = device.name ?? "BLE Herzfrequenz-Sensor";
+    const deviceInfo = await readBleDeviceInformation(server, deviceName);
     this.updateStatus({
       state: "connected",
       deviceName,
+      deviceInfo,
     });
 
     this.eventBus.publish({

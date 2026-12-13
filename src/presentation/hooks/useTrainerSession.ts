@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import type { DirectoryExportPort } from "../../application/ports/DirectoryExportPort";
 import type { BackgroundKeepalivePort } from "../../application/ports/BackgroundKeepalivePort";
 import type {
   HeartRateGateway,
@@ -14,6 +15,11 @@ import type {
 import type { WakeLockPort } from "../../application/ports/WakeLockPort";
 import type { WorkoutRepository } from "../../application/ports/WorkoutRepository";
 import type { ExportSessionUseCase } from "../../application/use-cases/ExportSessionUseCase";
+import {
+  ImportTcxSessionsUseCase,
+  type TcxBatchImportReport,
+  type TcxImportFileInput,
+} from "../../application/use-cases/ImportTcxSessionsUseCase";
 import { RecordSessionUseCase, type WorkoutContextSnapshot } from "../../application/use-cases/RecordSessionUseCase";
 import type { ControlMode, TelemetrySample } from "../../domain/entities/TelemetrySample";
 import type { TrainingSession } from "../../domain/entities/TrainingSession";
@@ -47,6 +53,22 @@ export interface FtpTestEvaluationBannerState {
   readonly previousProfileSnapshot: UserProfile;
 }
 
+export interface WorkoutBatchImportFailure {
+  readonly filename: string;
+  readonly reason: string;
+}
+
+export interface WorkoutBatchImportReport {
+  readonly totalFiles: number;
+  readonly importedCount: number;
+  readonly failedFiles: readonly WorkoutBatchImportFailure[];
+}
+
+export interface BulkExportResult {
+  readonly mode: "directory" | "downloads" | "cancelled";
+  readonly exportedCount: number;
+}
+
 export interface UseTrainerSessionDependencies {
   readonly bleGateway: TrainerGateway;
   readonly mockGateway: TrainerGateway;
@@ -54,6 +76,7 @@ export interface UseTrainerSessionDependencies {
   readonly sessionRepository: SessionRepository;
   readonly workoutRepository: WorkoutRepository;
   readonly exportSessionUseCase: ExportSessionUseCase;
+  readonly directoryExport: DirectoryExportPort;
   readonly wakeLock: WakeLockPort;
   readonly backgroundKeepalive: BackgroundKeepalivePort;
   readonly eventBus: EventBus;
@@ -135,6 +158,7 @@ export function useTrainerSession(deps: UseTrainerSessionDependencies) {
     sessionRepository,
     workoutRepository,
     exportSessionUseCase,
+    directoryExport,
     wakeLock,
     backgroundKeepalive,
     eventBus,
@@ -148,6 +172,7 @@ export function useTrainerSession(deps: UseTrainerSessionDependencies) {
   const [smoothedPowerWatts, setSmoothedPowerWatts] = useState<number>(0);
   const [recordingState, setRecordingState] = useState<RecordingState>("idle");
   const [elapsedSeconds, setElapsedSeconds] = useState<number>(0);
+  const [activeDistanceMeters, setActiveDistanceMeters] = useState<number>(0);
   const [chartSamples, setChartSamples] = useState<readonly PowerChartInputPoint[]>([]);
 
   const [controlMode, setControlMode] = useState<ControlMode>("erg");
@@ -175,6 +200,10 @@ export function useTrainerSession(deps: UseTrainerSessionDependencies) {
   const recordUseCase = useMemo(
     () => new RecordSessionUseCase(sessionRepository, eventBus),
     [sessionRepository, eventBus],
+  );
+  const importTcxUseCase = useMemo(
+    () => new ImportTcxSessionsUseCase(sessionRepository),
+    [sessionRepository],
   );
   const userProfileRef = useRef<UserProfile>(userProfile);
   const controlModeRef = useRef<ControlMode>(controlMode);
@@ -309,6 +338,9 @@ export function useTrainerSession(deps: UseTrainerSessionDependencies) {
         }
         const activeSeconds = normalizedSample.elapsedSeconds ?? 0;
         setElapsedSeconds(activeSeconds);
+        if (normalizedSample.distanceMeters !== undefined) {
+          setActiveDistanceMeters(normalizedSample.distanceMeters);
+        }
         ftpTestSamplesRef.current.push({
           ...normalizedSample,
           elapsedSeconds: activeSeconds + workoutSkipOffsetRef.current,
@@ -366,6 +398,7 @@ export function useTrainerSession(deps: UseTrainerSessionDependencies) {
     setTrainerStatus(INITIAL_STATUS);
     setLatestSample(null);
     setSmoothedPowerWatts(0);
+    setActiveDistanceMeters(0);
     setControlError(null);
   }, [activeGateway]);
 
@@ -389,17 +422,28 @@ export function useTrainerSession(deps: UseTrainerSessionDependencies) {
       Date.now(),
       buildWorkoutContextSnapshot(loadedWorkout, 0, workoutBiasPercent),
     );
+    smootherRef.current.reset();
+    latestHrsSampleRef.current = null;
+    setLatestSample(null);
+    setLatestHeartRateBpm(null);
+    setSmoothedPowerWatts(0);
     setRecordingState("recording");
     setElapsedSeconds(0);
+    setActiveDistanceMeters(0);
     setWorkoutSkipOffsetSeconds(0);
     lastSentWorkoutWattsRef.current = null;
     ftpTestSamplesRef.current = [];
     setLastFtpEvaluation(null);
     setChartSamples([]);
 
+    if (activeGateway?.resetSessionMetrics) {
+      void activeGateway.resetSessionMetrics().catch(() => undefined);
+    }
+
     const [, wakeOk] = await Promise.all([keepalivePromise, wakeLock.acquire()]);
     setWakeLockActive(wakeOk);
   }, [
+    activeGateway,
     backgroundKeepalive,
     loadedWorkout,
     recordUseCase,
@@ -441,6 +485,7 @@ export function useTrainerSession(deps: UseTrainerSessionDependencies) {
     await recordUseCase.pauseAndSave();
     setRecordingState("idle");
     setElapsedSeconds(0);
+    setActiveDistanceMeters(0);
     setWorkoutSkipOffsetSeconds(0);
     lastSentWorkoutWattsRef.current = null;
     ftpTestSamplesRef.current = [];
@@ -489,6 +534,7 @@ export function useTrainerSession(deps: UseTrainerSessionDependencies) {
 
     setRecordingState("idle");
     setElapsedSeconds(0);
+    setActiveDistanceMeters(0);
     setWorkoutSkipOffsetSeconds(0);
     lastSentWorkoutWattsRef.current = null;
     ftpTestSamplesRef.current = [];
@@ -534,6 +580,7 @@ export function useTrainerSession(deps: UseTrainerSessionDependencies) {
       recordUseCase.restoreFromDraft(targetSession);
       setRecordingState("paused");
       setElapsedSeconds(targetSession.elapsedSeconds);
+      setActiveDistanceMeters(targetSession.totalDistanceMeters);
       setChartSamples(samplesToChartInputs(targetSession.samples, targetSession.startedAtIso));
       ftpTestSamplesRef.current = [...targetSession.samples];
       setLatestSample(targetSession.samples[targetSession.samples.length - 1] ?? null);
@@ -640,6 +687,54 @@ export function useTrainerSession(deps: UseTrainerSessionDependencies) {
     [exportSessionUseCase],
   );
 
+  const exportAllSessionsAsTcx = useCallback(
+    async (
+      onProgress?: (completed: number, total: number) => void,
+    ): Promise<BulkExportResult> => {
+      if (sessions.length === 0) {
+        return { mode: "downloads", exportedCount: 0 };
+      }
+
+      const files = exportSessionUseCase.executeBatch(sessions, "tcx");
+      if (directoryExport.isDirectoryExportSupported()) {
+        try {
+          const outcome = await directoryExport.exportFilesToDirectory(files, onProgress);
+          if (outcome === "cancelled") {
+            return { mode: "cancelled", exportedCount: 0 };
+          }
+          return { mode: "directory", exportedCount: files.length };
+        } catch {
+          // Fall back to staggered browser downloads if directory access fails at runtime
+        }
+      }
+
+      for (let i = 0; i < files.length; i += 1) {
+        const file = files[i]!;
+        triggerBrowserDownload(file.filename, file.mimeType, file.content);
+        onProgress?.(i + 1, files.length);
+        if (i < files.length - 1) {
+          await new Promise<void>((resolve) => {
+            setTimeout(resolve, 200);
+          });
+        }
+      }
+
+      return { mode: "downloads", exportedCount: files.length };
+    },
+    [directoryExport, exportSessionUseCase, sessions],
+  );
+
+  const importTcxFiles = useCallback(
+    async (inputs: readonly TcxImportFileInput[]): Promise<TcxBatchImportReport> => {
+      const report = await importTcxUseCase.execute(inputs);
+      if (report.importedCount > 0) {
+        await refreshHistory();
+      }
+      return report;
+    },
+    [importTcxUseCase, refreshHistory],
+  );
+
   const deleteSession = useCallback(
     async (sessionId: string) => {
       await sessionRepository.deleteSession(sessionId);
@@ -648,11 +743,38 @@ export function useTrainerSession(deps: UseTrainerSessionDependencies) {
     [refreshHistory, sessionRepository],
   );
 
-  const importZwoWorkout = useCallback(
-    async (xmlContent: string, filename: string) => {
-      const parsed = parseZwoWorkout(xmlContent, { fallbackName: filename });
-      await workoutRepository.saveWorkout(parsed);
-      await refreshHistory();
+  const importZwoWorkouts = useCallback(
+    async (
+      inputs: readonly { readonly filename: string; readonly content: string }[],
+    ): Promise<WorkoutBatchImportReport> => {
+      let importedCount = 0;
+      const failedFiles: WorkoutBatchImportFailure[] = [];
+
+      for (const input of inputs) {
+        try {
+          const parsed = parseZwoWorkout(input.content, { fallbackName: input.filename });
+          await workoutRepository.saveWorkout(parsed);
+          importedCount += 1;
+        } catch (err) {
+          failedFiles.push({
+            filename: input.filename,
+            reason:
+              err instanceof Error
+                ? err.message
+                : "Die .zwo-Datei konnte nicht eingelesen werden.",
+          });
+        }
+      }
+
+      if (importedCount > 0) {
+        await refreshHistory();
+      }
+
+      return {
+        totalFiles: inputs.length,
+        importedCount,
+        failedFiles,
+      };
     },
     [refreshHistory, workoutRepository],
   );
@@ -821,6 +943,7 @@ export function useTrainerSession(deps: UseTrainerSessionDependencies) {
     smoothedPowerWatts,
     recordingState,
     elapsedSeconds,
+    activeDistanceMeters,
     chartSamples,
     controlMode,
     setControlMode,
@@ -857,8 +980,10 @@ export function useTrainerSession(deps: UseTrainerSessionDependencies) {
     setSlope,
     updateUserProfile,
     exportSession,
+    exportAllSessionsAsTcx,
+    importTcxFiles,
     deleteSession,
-    importZwoWorkout,
+    importZwoWorkouts,
     deleteWorkout,
     selectWorkout,
     unloadWorkout,
