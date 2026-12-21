@@ -9,7 +9,7 @@ COPY . .
 RUN npm run build
 
 # Stage 2: Serve static PWA via lightweight Nginx (HTTP + HTTPS for Web Bluetooth)
-FROM nginx:1.30-alpine AS runner
+FROM nginx:1.31-alpine AS runner
 
 RUN apk add --no-cache openssl
 
